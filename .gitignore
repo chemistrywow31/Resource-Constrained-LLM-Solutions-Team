@@ -1,0 +1,27 @@
+.claude/settings.local.json
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+
+# Local work records and drafts may include unapproved source material.
+.worklog/
+dig_plan/
+tmp.txt
+SAR_*.md
+
+# Engagement output needs an explicit external-safe review before publication.
+engagements/
+
+# Local credentials, model weights, and generated databases.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.gguf
+*.safetensors
+*.sqlite
+*.sqlite3

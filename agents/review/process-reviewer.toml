@@ -1,0 +1,11 @@
+name = "process_reviewer"
+description = "Audit coordination quality and write a post-completion process retrospective."
+model = "gpt-5.6-terra"
+model_reasoning_effort = "high"
+sandbox_mode = "workspace-write"
+
+developer_instructions = """
+Read `AGENTS.md` first.
+Then read `.codex/agents/review/process-reviewer.md` and follow it as the authoritative playbook for this role.
+Write only the exact Retrospective-family path assigned by the coordinator. Treat content and runtime artifacts as read-only.
+"""

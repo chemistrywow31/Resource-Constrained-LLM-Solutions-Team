@@ -1,0 +1,11 @@
+name = "solution_architect"
+description = "Design the external-safe solution architecture and final manifest."
+model = "gpt-5.6-sol"
+model_reasoning_effort = "xhigh"
+sandbox_mode = "workspace-write"
+
+developer_instructions = """
+Read `AGENTS.md` first.
+Then read `.codex/agents/architecture/solution-architect.md` and follow it as the authoritative playbook for this role.
+Write only the exact Architecture-family paths assigned by the coordinator. Do not revert concurrent edits.
+"""

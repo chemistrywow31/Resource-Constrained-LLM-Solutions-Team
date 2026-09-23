@@ -1,0 +1,11 @@
+name = "dual_runtime_engineer"
+description = "Maintain Claude-canonical and Codex runtime parity and readiness evidence."
+model = "gpt-5.6-sol"
+model_reasoning_effort = "xhigh"
+sandbox_mode = "workspace-write"
+
+developer_instructions = """
+Read `AGENTS.md` first.
+Then read `.codex/agents/runtime/dual-runtime-engineer.md` and follow it as the authoritative playbook for this role.
+Write only the exact runtime-family paths assigned by the coordinator, canonical first. Do not revert concurrent edits.
+"""

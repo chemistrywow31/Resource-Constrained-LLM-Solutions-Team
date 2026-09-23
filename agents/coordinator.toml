@@ -1,0 +1,11 @@
+name = "solution_coordinator"
+description = "Coordinate solution-design work, gates, and delivery."
+model = "gpt-5.6-sol"
+model_reasoning_effort = "xhigh"
+sandbox_mode = "workspace-write"
+
+developer_instructions = """
+Read `AGENTS.md` first.
+Then read `.codex/agents/coordinator.md` and follow it as the authoritative playbook for this role.
+Stay within the owned paths named by the coordinator contract. Preserve shared-filesystem edits and enforce the registered seven-slot lifecycle.
+"""

@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/schemas/capability-record.schema.json",
+  "title": "Model configuration capability record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "configuration_id",
+    "record_version",
+    "observed_at",
+    "configuration",
+    "status",
+    "task_evidence",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "minLength": 1},
+    "configuration_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+    "record_version": {"type": "string", "minLength": 1},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "hardware", "quantization", "prompt_template", "context", "provider_interface"],
+      "properties": {
+        "model": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["family", "artifact_id", "artifact_digest"],
+          "properties": {
+            "family": {"type": "string", "minLength": 1},
+            "artifact_id": {"type": "string", "minLength": 1},
+            "artifact_digest": {"type": "string", "minLength": 1}
+          }
+        },
+        "hardware": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["accelerator", "accelerator_count", "usable_vram_mib", "host_profile_id"],
+          "properties": {
+            "accelerator": {"type": "string", "minLength": 1},
+            "accelerator_count": {"type": "integer", "minimum": 0},
+            "usable_vram_mib": {"type": "integer", "minimum": 0},
+            "host_profile_id": {"type": "string", "minLength": 1}
+          }
+        },
+        "quantization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["format", "scheme"],
+          "properties": {
+            "format": {"type": "string", "minLength": 1},
+            "scheme": {"type": "string", "minLength": 1}
+          }
+        },
+        "prompt_template": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["template_id", "version", "digest"],
+          "properties": {
+            "template_id": {"type": "string", "minLength": 1},
+            "version": {"type": "string", "minLength": 1},
+            "digest": {"type": "string", "minLength": 1}
+          }
+        },
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["configured_ceiling_tokens", "runtime_setting_version"],
+          "properties": {
+            "configured_ceiling_tokens": {"type": "integer", "minimum": 1},
+            "runtime_setting_version": {"type": "string", "minLength": 1}
+          }
+        },
+        "provider_interface": {"const": "llm-task-api"}
+      }
+    },
+    "status": {"enum": ["active", "superseded", "withdrawn"]},
+    "task_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_family",
+          "task_contract_version",
+          "benchmark_spec_version",
+          "benchmark_run_id",
+          "observed_at",
+          "sample_count",
+          "effective_task_context_tokens",
+          "eligibility",
+          "metrics",
+          "failure_modes",
+          "evidence_refs"
+        ],
+        "properties": {
+          "task_family": {"type": "string", "minLength": 1},
+          "task_contract_version": {"type": "string", "minLength": 1},
+          "benchmark_spec_version": {"type": "string", "minLength": 1},
+          "benchmark_run_id": {"type": "string", "minLength": 1},
+          "observed_at": {"type": "string", "format": "date-time"},
+          "sample_count": {"type": "integer", "minimum": 1},
+          "effective_task_context_tokens": {"type": "integer", "minimum": 1},
+          "eligibility": {"enum": ["eligible", "ineligible", "provisional"]},
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "value", "unit", "aggregation"],
+              "properties": {
+                "name": {"type": "string", "minLength": 1},
+                "value": {"type": "number"},
+                "unit": {"type": "string", "minLength": 1},
+                "aggregation": {"type": "string", "minLength": 1}
+              }
+            }
+          },
+          "failure_modes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["category", "count", "evidence_ref"],
+              "properties": {
+                "category": {"type": "string", "minLength": 1},
+                "count": {"type": "integer", "minimum": 0},
+                "evidence_ref": {"type": "string", "minLength": 1}
+              }
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_classification", "created_by", "evidence_refs"],
+      "properties": {
+        "source_classification": {"enum": ["external-safe", "approved-aggregate"]},
+        "created_by": {"type": "string", "minLength": 1},
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

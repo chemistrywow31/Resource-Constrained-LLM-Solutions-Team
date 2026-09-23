@@ -1,0 +1,11 @@
+name = "capability_routing_engineer"
+description = "Maintain capability evidence, effective context, and fail-closed model routing."
+model = "gpt-5.6-sol"
+model_reasoning_effort = "xhigh"
+sandbox_mode = "workspace-write"
+
+developer_instructions = """
+Read `AGENTS.md` first.
+Then read `.codex/agents/analysis/capability-routing-engineer.md` and follow it as the authoritative playbook for this role.
+Write only the exact Capability-family paths assigned by the coordinator. Preserve append-only evidence and concurrent edits.
+"""

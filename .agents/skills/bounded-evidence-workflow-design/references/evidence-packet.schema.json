@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/schemas/evidence-packet.schema.json",
+  "title": "Bounded evidence packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "packet_id",
+    "packet_version",
+    "work_item_id",
+    "created_at",
+    "retrieval_scope",
+    "source_snapshots",
+    "facts",
+    "quality",
+    "integrity"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "minLength": 1},
+    "packet_id": {"type": "string", "minLength": 1},
+    "packet_version": {"type": "string", "minLength": 1},
+    "work_item_id": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "retrieval_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["query_spec_id", "query_spec_version", "scope_keys", "record_count", "byte_count", "truncated"],
+      "properties": {
+        "query_spec_id": {"type": "string", "minLength": 1},
+        "query_spec_version": {"type": "string", "minLength": 1},
+        "scope_keys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "value"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "value": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "record_count": {"type": "integer", "minimum": 0},
+        "byte_count": {"type": "integer", "minimum": 0},
+        "truncated": {"type": "boolean"},
+        "continuation_ref": {"type": "string", "minLength": 1}
+      }
+    },
+    "source_snapshots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_snapshot_id", "source_type", "source_version", "captured_at", "classification", "digest"],
+        "properties": {
+          "source_snapshot_id": {"type": "string", "minLength": 1},
+          "source_type": {"type": "string", "minLength": 1},
+          "source_version": {"type": "string", "minLength": 1},
+          "captured_at": {"type": "string", "format": "date-time"},
+          "classification": {"enum": ["internal", "restricted", "approved-derived"]},
+          "digest": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["evidence_id", "field_id", "fact_kind", "value", "source_refs", "transform"],
+        "properties": {
+          "evidence_id": {"type": "string", "minLength": 1},
+          "field_id": {"type": "string", "minLength": 1},
+          "fact_kind": {"enum": ["source", "derived"]},
+          "value": {
+            "oneOf": [
+              {"type": "string"},
+              {"type": "number"},
+              {"type": "boolean"},
+              {"type": "null"},
+              {"type": "array", "items": {"type": ["string", "number", "boolean", "null"]}}
+            ]
+          },
+          "unit": {"type": "string", "minLength": 1},
+          "source_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "transform": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["transform_id", "transform_version", "input_evidence_refs"],
+            "properties": {
+              "transform_id": {"type": "string", "minLength": 1},
+              "transform_version": {"type": "string", "minLength": 1},
+              "input_evidence_refs": {"type": "array", "items": {"type": "string", "minLength": 1}}
+            }
+          }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["completeness", "contradictions", "validation_refs"],
+      "properties": {
+        "completeness": {"enum": ["complete", "partial", "unknown"]},
+        "contradictions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["contradiction_id", "evidence_refs"],
+            "properties": {
+              "contradiction_id": {"type": "string", "minLength": 1},
+              "evidence_refs": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}}
+            }
+          }
+        },
+        "validation_refs": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["idempotency_key", "packet_digest", "lineage_event_ref"],
+      "properties": {
+        "idempotency_key": {"type": "string", "minLength": 1},
+        "packet_digest": {"type": "string", "minLength": 1},
+        "lineage_event_ref": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

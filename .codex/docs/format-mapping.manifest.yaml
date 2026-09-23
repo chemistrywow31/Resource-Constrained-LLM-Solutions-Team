@@ -1,0 +1,294 @@
+spec_version: 1
+generated_by: A-Team
+generated_on: 2026-08-26
+requested_format: dual-format
+canonical_authored_format: claude-native
+canonical_authority: claude
+mapping_retained: true
+
+surface_state:
+  claude:
+    present: true
+    runnable_design: true
+    canonical: true
+    activation: project-env-plus-live-host
+    live_readiness_source: docs/RUNTIME-SETUP.md
+  codex:
+    present: true
+    runnable_design: true
+    canonical: false
+    activation: project-local-config-plus-live-host
+    live_readiness_source: docs/RUNTIME-SETUP.md
+
+canonical_roots:
+  - CLAUDE.md
+  - .claude/agents
+  - .claude/rules
+  - .claude/skills
+
+projection_roots:
+  - AGENTS.md
+  - .codex/agents
+  - .codex/rules
+  - .codex/skills
+  - .agents/skills
+  - agents
+
+runtime_policy:
+  registered_roles: 8
+  max_total_live_including_root: 7
+  initial_fork_default: full-history
+  bounded_fork_uses:
+    - explicit-context-isolation
+    - fresh-verification
+    - model-or-effort-override
+  helper_hops: 1
+  process_reviewer: sequential-after-completion
+
+registered_roles:
+  - solution_coordinator
+  - solution_architect
+  - task_contract_engineer
+  - capability_routing_engineer
+  - evidence_workflow_engineer
+  - assurance_aggregation_engineer
+  - dual_runtime_engineer
+  - process_reviewer
+
+gate_order:
+  - J1-scenario-freeze
+  - J2-feasibility-inputs
+  - J3-task-contract-freeze
+  - J4-assurance-production
+  - J5-solution-gate
+  - J6-dual-runtime-gate
+  - completion-verdict
+  - J7-sequential-process-retrospective
+
+root_relations:
+  - source: CLAUDE.md
+    target: AGENTS.md
+    relation: semantic-adaptation
+    reverse_strategy: propose-canonical-delta
+  - source: README.md
+    target: README.md
+    relation: shared
+    reverse_strategy: shared-edit-with-parity-review
+  - source: .claude/settings.json
+    target: .codex/config.toml
+    relation: lossy-runtime-sidecar
+    reverse_strategy: never-infer-cross-platform-fields
+  - source: runtime-probe-evidence
+    target: docs/RUNTIME-SETUP.md
+    relation: shared-document-separated-platform-sections
+    reverse_strategy: reprobe-target-host
+
+agent_relations:
+  - source: .claude/agents/coordinator.md
+    target: .codex/agents/coordinator.md
+    runtime_config: agents/coordinator.toml
+    registry_id: solution_coordinator
+    context_tier: 4
+  - source: .claude/agents/architecture/solution-architect.md
+    target: .codex/agents/architecture/solution-architect.md
+    runtime_config: agents/architecture/solution-architect.toml
+    registry_id: solution_architect
+    context_tier: 4
+  - source: .claude/agents/design/task-contract-engineer.md
+    target: .codex/agents/design/task-contract-engineer.md
+    runtime_config: agents/design/task-contract-engineer.toml
+    registry_id: task_contract_engineer
+    context_tier: 3
+  - source: .claude/agents/analysis/capability-routing-engineer.md
+    target: .codex/agents/analysis/capability-routing-engineer.md
+    runtime_config: agents/analysis/capability-routing-engineer.toml
+    registry_id: capability_routing_engineer
+    context_tier: 3
+  - source: .claude/agents/workflow/evidence-workflow-engineer.md
+    target: .codex/agents/workflow/evidence-workflow-engineer.md
+    runtime_config: agents/workflow/evidence-workflow-engineer.toml
+    registry_id: evidence_workflow_engineer
+    context_tier: 3
+  - source: .claude/agents/review/assurance-aggregation-engineer.md
+    target: .codex/agents/review/assurance-aggregation-engineer.md
+    runtime_config: agents/review/assurance-aggregation-engineer.toml
+    registry_id: assurance_aggregation_engineer
+    context_tier: 4
+  - source: .claude/agents/runtime/dual-runtime-engineer.md
+    target: .codex/agents/runtime/dual-runtime-engineer.md
+    runtime_config: agents/runtime/dual-runtime-engineer.toml
+    registry_id: dual_runtime_engineer
+    context_tier: 3
+  - source: .claude/agents/review/process-reviewer.md
+    target: .codex/agents/review/process-reviewer.md
+    runtime_config: agents/review/process-reviewer.toml
+    registry_id: process_reviewer
+    context_tier: 2
+
+rule_relations:
+  - reasoning-and-self-critique-execution-contract
+  - task-path-and-filesystem-ownership
+  - trust-zones-and-late-bound-interfaces
+  - model-capability-evidence-and-routing
+  - bounded-context-and-task-contracts
+  - evidence-provenance-and-replay
+  - assurance-and-process-review-separation
+  - worklog-and-context-economy
+  - dual-runtime-parity-and-fallback
+
+rule_mapping:
+  source_pattern: .claude/rules/{name}.md
+  target_pattern: .codex/rules/{name}.md
+  relation: semantic-adaptation
+  reverse_strategy: propose-canonical-delta
+
+skill_relations:
+  - package: external-safe-solution-intake
+    source_root: .claude/skills/external-safe-solution-intake
+    authored_target_root: .codex/skills/external-safe-solution-intake
+    runtime_target_root: .agents/skills/external-safe-solution-intake
+    relation: semantic-adaptation-then-byte-mirror
+    files:
+      - SKILL.md
+      - references/intake-contract-template.md
+  - package: weak-model-task-contract-design
+    source_root: .claude/skills/weak-model-task-contract-design
+    authored_target_root: .codex/skills/weak-model-task-contract-design
+    runtime_target_root: .agents/skills/weak-model-task-contract-design
+    relation: semantic-adaptation-then-byte-mirror
+    files:
+      - SKILL.md
+      - references/task-contract-template.md
+      - references/prompt-chain-template.md
+      - references/interface-gap-template.md
+  - package: model-capability-registry-routing
+    source_root: .claude/skills/model-capability-registry-routing
+    authored_target_root: .codex/skills/model-capability-registry-routing
+    runtime_target_root: .agents/skills/model-capability-registry-routing
+    relation: semantic-adaptation-then-byte-mirror
+    files:
+      - SKILL.md
+      - references/capability-record.schema.json
+      - references/benchmark-spec-template.md
+      - references/routing-decision-template.md
+  - package: bounded-evidence-workflow-design
+    source_root: .claude/skills/bounded-evidence-workflow-design
+    authored_target_root: .codex/skills/bounded-evidence-workflow-design
+    runtime_target_root: .agents/skills/bounded-evidence-workflow-design
+    relation: semantic-adaptation-then-byte-mirror
+    files:
+      - SKILL.md
+      - references/evidence-packet.schema.json
+      - references/workflow-state-template.md
+  - package: solution-assurance-aggregation
+    source_root: .claude/skills/solution-assurance-aggregation
+    authored_target_root: .codex/skills/solution-assurance-aggregation
+    runtime_target_root: .agents/skills/solution-assurance-aggregation
+    relation: semantic-adaptation-then-byte-mirror
+    files:
+      - SKILL.md
+      - references/verdict-taxonomy.md
+      - references/evaluation-plan-template.md
+      - references/assurance-report-template.md
+  - package: dual-runtime-projection-preflight
+    source_root: .claude/skills/dual-runtime-projection-preflight
+    authored_target_root: .codex/skills/dual-runtime-projection-preflight
+    runtime_target_root: .agents/skills/dual-runtime-projection-preflight
+    relation: semantic-adaptation-then-byte-mirror
+    files:
+      - SKILL.md
+      - references/runtime-parity-checklist.md
+  - package: team-process-retrospective
+    source_root: .claude/skills/team-process-retrospective
+    authored_target_root: .codex/skills/team-process-retrospective
+    runtime_target_root: .agents/skills/team-process-retrospective
+    relation: semantic-adaptation-then-byte-mirror
+    files:
+      - SKILL.md
+      - references/retrospective-template.md
+
+platform_only_files:
+  claude:
+    - path: .claude/settings.json
+      purpose: hooks-permissions-agent-teams-env
+    - path: .claude/output-styles/adhd-friendly.md
+      purpose: main-session-output-style
+  codex:
+    - path: .codex/config.toml
+      purpose: project-runtime-and-v2-registry
+    - path: agents
+      purpose: thin-agent-runtime-configs
+    - path: .agents/skills
+      purpose: runtime-skill-discovery-mirror
+    - path: .codex/docs/format-mapping.md
+      purpose: human-parity-record
+    - path: .codex/docs/format-mapping.manifest.yaml
+      purpose: machine-parity-record
+
+lossy_fields:
+  - claude-hooks-and-permissions
+  - claude-agent-teams-env
+  - claude-output-style
+  - claude-entry-frontmatter
+  - codex-model-and-reasoning-effort
+  - codex-approval-and-sandbox
+  - codex-v2-feature-and-concurrency-fields
+  - codex-registry-and-thin-bootstrap
+  - lifecycle-tool-vocabulary
+
+deliberate_adaptations:
+  - id: metadata-only-user-prompt-event
+    source: generic-claude-hook-baseline
+    target: .claude/settings.json
+    reason: prevent-private-prompt-retention
+  - id: teammate-mode-user-session-only
+    source: claude-agent-teams-runtime
+    target: docs/RUNTIME-SETUP.md
+    reason: project-setting-is-not-portable-activation-baseline
+  - id: codex-skill-runtime-mirror
+    source: .codex/skills
+    target: .agents/skills
+    relation: byte-identical
+  - id: claude-model-inherit
+    source: .claude/agents
+    target: claude-runtime
+    reason: product-valid-inheritance-over-legacy-validator-alias-list
+
+reverse_conversion:
+  allowed_on_explicit_request: true
+  authority_change_required: true
+  ambiguity_policy: fail
+  lossy_transform_policy: require-sidecar-and-manual-review
+  round_trip_into_canonical: require-fresh-structural-audit
+
+semantic_invariants:
+  - sole-user-facing-non-producing-coordinator
+  - seven-direct-specialists-no-sub-coordinator
+  - max-total-live-seven-including-root-and-helpers
+  - J1-through-J7-ordered-gates
+  - process-review-sequential-and-not-content-gate
+  - assurance-content-qa-distinct-from-process-review
+  - domain-general-external-safe-design-only
+  - python-sqlite-llm-task-api-provider-boundary
+  - no-direct-llama-cpp-control
+  - no-invented-private-interface-or-rule
+  - configured-context-is-not-effective-context
+  - configuration-specific-benchmark-gated-routing
+  - evidence-provenance-replay-and-claim-citation
+  - canonical-first-same-owner-regeneration
+  - static-and-live-readiness-remain-separate
+
+validation:
+  static_commands:
+    - scripts/validate-team.sh teams/resource-constrained-llm-solutions-team
+    - python3 -B scripts/validate_codex_team.py teams/resource-constrained-llm-solutions-team
+  required_parsers:
+    - json
+    - toml
+    - yaml-frontmatter
+  documented_legacy_false_positive:
+    check: claude-agent-model-alias
+    product_valid_value: inherit
+    disposition: report-separately-do-not-mutate-canonical
+  live_probe_required: true
+  live_probe_record: docs/RUNTIME-SETUP.md

@@ -1,0 +1,48 @@
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+project_doc_fallback_filenames = ["CLAUDE.md"]
+
+[features]
+multi_agent = true
+
+[features.multi_agent_v2]
+enabled = true
+max_concurrent_threads_per_session = 7
+expose_spawn_agent_model_overrides = true
+wait_agent_enabled = true
+
+[agents]
+enabled = true
+interrupt_message = true
+
+[agents.solution_coordinator]
+description = "Coordinate solution-design work, gates, and delivery."
+config_file = "../agents/coordinator.toml"
+
+[agents.solution_architect]
+description = "Design the external-safe solution architecture and final manifest."
+config_file = "../agents/architecture/solution-architect.toml"
+
+[agents.task_contract_engineer]
+description = "Design bounded weak-model task DAGs, prompts, schemas, and interface gaps."
+config_file = "../agents/design/task-contract-engineer.toml"
+
+[agents.capability_routing_engineer]
+description = "Maintain capability evidence, effective context, and fail-closed model routing."
+config_file = "../agents/analysis/capability-routing-engineer.toml"
+
+[agents.evidence_workflow_engineer]
+description = "Design bounded Python and SQLite evidence, lineage, and recovery workflows."
+config_file = "../agents/workflow/evidence-workflow-engineer.toml"
+
+[agents.assurance_aggregation_engineer]
+description = "Independently validate solution content and design aggregation and failure gates."
+config_file = "../agents/review/assurance-aggregation-engineer.toml"
+
+[agents.dual_runtime_engineer]
+description = "Maintain Claude-canonical and Codex runtime parity and readiness evidence."
+config_file = "../agents/runtime/dual-runtime-engineer.toml"
+
+[agents.process_reviewer]
+description = "Audit coordination quality and write a post-completion process retrospective."
+config_file = "../agents/review/process-reviewer.toml"

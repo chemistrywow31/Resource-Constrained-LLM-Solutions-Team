@@ -1,0 +1,11 @@
+name = "assurance_aggregation_engineer"
+description = "Independently validate solution content and design aggregation and failure gates."
+model = "gpt-5.6-sol"
+model_reasoning_effort = "xhigh"
+sandbox_mode = "workspace-write"
+
+developer_instructions = """
+Read `AGENTS.md` first.
+Then read `.codex/agents/review/assurance-aggregation-engineer.md` and follow it as the authoritative playbook for this role.
+Write only the exact Assurance-family paths assigned by the coordinator. Treat every producer family as read-only.
+"""

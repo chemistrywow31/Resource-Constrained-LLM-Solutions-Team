@@ -1,0 +1,11 @@
+name = "evidence_workflow_engineer"
+description = "Design bounded Python and SQLite evidence, lineage, and recovery workflows."
+model = "gpt-5.6-sol"
+model_reasoning_effort = "xhigh"
+sandbox_mode = "workspace-write"
+
+developer_instructions = """
+Read `AGENTS.md` first.
+Then read `.codex/agents/workflow/evidence-workflow-engineer.md` and follow it as the authoritative playbook for this role.
+Write only the exact Workflow-family paths assigned by the coordinator. Do not revert concurrent edits.
+"""
