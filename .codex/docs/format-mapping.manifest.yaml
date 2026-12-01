@@ -1,7 +1,7 @@
 spec_version: 1
 generated_by: A-Team
-generated_on: 2026-08-26
-requested_format: dual-format
+generated_on: 2026-10-22
+requested_format: claude-codex-grok
 canonical_authored_format: claude-native
 canonical_authority: claude
 mapping_retained: true
@@ -20,6 +20,14 @@ surface_state:
     activation: project-local-config-plus-live-host
     live_readiness_source: docs/RUNTIME-SETUP.md
 
+  grok:
+    present: true
+    runnable_design: true
+    canonical: false
+    activation: native-project-agent-discovery-plus-live-host
+    live_readiness: UNVERIFIED
+    live_readiness_source: docs/RUNTIME-SETUP.md
+
 canonical_roots:
   - CLAUDE.md
   - .claude/agents
@@ -33,16 +41,26 @@ projection_roots:
   - .codex/skills
   - .agents/skills
   - agents
+  - .grok
 
 runtime_policy:
   registered_roles: 8
   max_total_live_including_root: 7
+  initial_fork_runtime: codex
   initial_fork_default: full-history
   bounded_fork_uses:
     - explicit-context-isolation
     - fresh-verification
     - model-or-effort-override
   helper_hops: 1
+  helper_hops_runtime: supported-Claude-and-Codex
+  grok_root_only_spawning: true
+  grok_max_spawn_depth: 1
+  grok_native_specialists: 7
+  grok_helper_strategy: return-request-to-root-for-independent-dispatch
+  grok_model_effort: inherit-parent
+  grok_coordinator: main-session-only
+  grok_compatibility_coordinator_non_dispatchable: solution-coordinator
   process_reviewer: sequential-after-completion
 
 registered_roles:
@@ -70,6 +88,10 @@ root_relations:
     target: AGENTS.md
     relation: semantic-adaptation
     reverse_strategy: propose-canonical-delta
+  - source: CLAUDE.md
+    target: .grok/runtime.md
+    relation: native-lifecycle-adaptation
+    reverse_strategy: preserve-canonical-policy-review-native-loss
   - source: README.md
     target: README.md
     relation: shared
@@ -124,6 +146,50 @@ agent_relations:
     runtime_config: agents/review/process-reviewer.toml
     registry_id: process_reviewer
     context_tier: 2
+
+grok_agent_relations:
+  - source: .claude/agents/architecture/solution-architect.md
+    target: .grok/agents/solution-architect.md
+    registry_id: solution-architect
+    relation: thin-native-adapter
+    runtime_bridge: .grok/runtime.md
+    reverse_strategy: propose-canonical-delta
+  - source: .claude/agents/analysis/capability-routing-engineer.md
+    target: .grok/agents/capability-routing-engineer.md
+    registry_id: capability-routing-engineer
+    relation: thin-native-adapter
+    runtime_bridge: .grok/runtime.md
+    reverse_strategy: propose-canonical-delta
+  - source: .claude/agents/workflow/evidence-workflow-engineer.md
+    target: .grok/agents/evidence-workflow-engineer.md
+    registry_id: evidence-workflow-engineer
+    relation: thin-native-adapter
+    runtime_bridge: .grok/runtime.md
+    reverse_strategy: propose-canonical-delta
+  - source: .claude/agents/design/task-contract-engineer.md
+    target: .grok/agents/task-contract-engineer.md
+    registry_id: task-contract-engineer
+    relation: thin-native-adapter
+    runtime_bridge: .grok/runtime.md
+    reverse_strategy: propose-canonical-delta
+  - source: .claude/agents/review/assurance-aggregation-engineer.md
+    target: .grok/agents/assurance-aggregation-engineer.md
+    registry_id: assurance-aggregation-engineer
+    relation: thin-native-adapter
+    runtime_bridge: .grok/runtime.md
+    reverse_strategy: propose-canonical-delta
+  - source: .claude/agents/runtime/dual-runtime-engineer.md
+    target: .grok/agents/dual-runtime-engineer.md
+    registry_id: dual-runtime-engineer
+    relation: thin-native-adapter
+    runtime_bridge: .grok/runtime.md
+    reverse_strategy: propose-canonical-delta
+  - source: .claude/agents/review/process-reviewer.md
+    target: .grok/agents/process-reviewer.md
+    registry_id: process-reviewer
+    relation: thin-native-adapter
+    runtime_bridge: .grok/runtime.md
+    reverse_strategy: propose-canonical-delta
 
 rule_relations:
   - reasoning-and-self-critique-execution-contract
@@ -225,6 +291,23 @@ platform_only_files:
     - path: .codex/docs/format-mapping.manifest.yaml
       purpose: machine-parity-record
 
+  grok:
+    - path: .grok/runtime.md
+      purpose: native-tool-lifecycle-root-only-delegation-and-context-adaptation
+    - path: .grok/agents
+      purpose: seven-flat-native-specialist-adapters-no-coordinator
+
+grok_shared_references:
+  rule_source_pattern: .claude/rules/{name}.md
+  rule_inventory: rule_relations
+  skill_source_inventory: skill_relations.source_root
+  copying: none-read-canonical-on-demand
+  coordinator_source: .claude/agents/coordinator.md
+  coordinator_mode: main-session-adoption-only
+  instruction_files_loaded: [CLAUDE.md, AGENTS.md]
+  foreign_controls: scoped-to-native-platform
+  evidence_source: /Users/wow/wrk/sp/A-Team/.worklog/202610/grok-three-runtime/phase-1-assessment/grok-native.md
+
 lossy_fields:
   - claude-hooks-and-permissions
   - claude-agent-teams-env
@@ -235,6 +318,9 @@ lossy_fields:
   - codex-v2-feature-and-concurrency-fields
   - codex-registry-and-thin-bootstrap
   - lifecycle-tool-vocabulary
+  - grok-root-only-spawn-depth-and-no-verified-followup-equivalent
+  - grok-parent-model-effort-inheritance
+  - grok-shell-capability-is-not-filesystem-sandboxing
 
 deliberate_adaptations:
   - id: metadata-only-user-prompt-event
@@ -279,9 +365,10 @@ semantic_invariants:
   - static-and-live-readiness-remain-separate
 
 validation:
-  static_commands:
-    - scripts/validate-team.sh teams/resource-constrained-llm-solutions-team
-    - python3 -B scripts/validate_codex_team.py teams/resource-constrained-llm-solutions-team
+  static_commands_source: docs/RUNTIME-SETUP.md
+  static_evidence: /Users/wow/wrk/sp/A-Team/.worklog/202610/grok-fleet-compatibility/phase-3-generation/resource-validation.json
+  frozen_postimages: /Users/wow/wrk/sp/A-Team/.worklog/202610/grok-fleet-compatibility/phase-3-generation/resource-freeze.json
+  validation_scope: exact-external-checkout-no-historical-teams-path-assumption
   required_parsers:
     - json
     - toml
