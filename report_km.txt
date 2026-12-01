@@ -1,0 +1,77 @@
+附件是我昨天跟你討論提到的已驗證過CAIS報表SQL Scripts，裡面有兩個區域base command(主程式) & data command(多半用來取中文名、挑欄位、串接共用table)，兩者綜合構成一支報表的完整程式碼，Criteria_Command欄位則代表該報表分析主體的主要時間篩選欄位，
+Report_Name+Use_Desc+Criteria_Desc 完整表達一支報表真正的名稱和用途，會看到相似Report_Name但不同Criteria_Desc的報表，但個別具備意義。
+其餘撰寫通則我已列示如下，請見Rule Engine區塊。
+
+報表分類大概有如下意義，但早期開發者並無此分類觀念，僅能當作參考：
+Type_Code	報表分類說明
+DS	個金存款(分行)
+DA	共通類(人事、系統權限)
+DC	信用卡/信金
+DF	外匯_區域中心
+DG	法金_海外分行
+DM	國內法金作業_區域中心
+DP	個金授信
+DT	個金存款(稽核專用風險指標)
+DZ	法金授信 _區域中心(限稽核員用)
+LN	個金授信(限稽核員使用)
+WM	財富管理
+MF	基金(限稽核員使用)
+ZZ	AML相關
+RB	個金_共通類
+
+
+每一張table OUTPUT:
+	報表主檔
+	報表使用 Table 清單
+	Table 使用頻率
+	欄位中英文 alias 對照
+	已驗證 之Join 關係
+	本檔、月檔、新舊系統替代關係…
+	[狀態別]
+1.	VERIFIED：已由資料 owner 或資深查核員確認
+2.	OBSERVED：由已驗證 SQL 擷取，但尚未獨立確認
+3.	INFERRED：由名稱、alias 或模型推論
+TABLE整理範例(我先估計應有這些TAG，後續才能往下): 
+DB name	Table name	報表主檔	資料型態	個法金	系統域	應用	Table名稱	是否含敏資	報表使用率(計算幾張報表有串接)	版本號(整理日期)
+vp_bns_mcif.bns_employee	bns_employee	DC2025	本檔	個法共用	銀行	人事	員工檔(current)	N		
+Temp_audit.employee	employee	DA0001	月檔	個法共用	單位自建	人事	員工檔(月檔)	Y, 員工全名		
+主鍵、業務鍵及 Join 鍵 這個我不確定要怎麼處理比較好?
+
+
+Rule Engine:
+1.	資料層級：VP(個、法金)/VC(法金)/VR(個金) / VDM(信用卡) / TEMP(稽核處/單位自建)
+2.	系統域：BNS-BANCS(銀行) / AML-洗防 / FITAS,XB, OBU, DBU-外匯 / CC,CRD,CPM, VDM,VDM_SEM , VAUDIT_MART - 信用卡或信金 / MF-基金 / WM-財富管理 / INS-保險 / EDH-公部門api爬取/ 共通
+甲、	目前信用卡領域掌握度極低
+3.	客群：個金 / 法金 / SBG(微企) / 個法不拘
+4.	資料型態：主檔-客戶層 /主檔-帳戶層/主檔-額度層/ 月檔 / 交易檔(表名稱_TXN, _DETAIL) / 參數或對應中文名稱(DB名稱RF, 欄位名稱為_DESC, _CHI,...) / 關係(表名稱_REL) / RDATA (敏資)
+甲、	客戶層以Customer_ID, idv_party_id, …為主體
+乙、	帳戶層以Account_nbr, acct_nbr, …等欄位為主體，一個客戶id可有多個account
+丙、	額度層以Facility_nbr, facility_no, …等欄位為主體，一個額度每動撥一次產生一個帳號，但分析時仍以額度來串其他表
+5.	若表名稱含TW代表國內資料，oversea代表海外分行，若已有寫明國別簡稱如CN則代表中國區域分行之資料，以此類推，若涉及海外分行之報表，會全數非TW國家的表都納入。 
+6.	DB名稱含有rst結尾代表為敏資資料庫
+7.	Table 名稱_M, _YYMM, 直接寫2312, <@_YYMM>, <@_CYYMM>…等都是代表月檔，為多月份(普遍留存過去18~25個月)累積表，SNAPSHOT_YR_MTH欄位通常代表該月份資料
+甲、	若table名稱尾碼帶有Z+5碼數字、Z+8碼數字、底線+5碼數字、底線000+5碼數字，都是員工自建表，視為個案
+8.	Table 名稱_D, 或是無 suffix 的 Table 通常代表current table，最新狀況，以as_of_date, processing_date等欄位對標時間
+9.	Table 名稱是transaction log 本身即可還原歷史狀態，要找到相應對標日期欄位
+10.	因為有新舊洗防系統切轉(2025/09/30為切轉時點)，table name加上NV者代表新系統之TABLE。
+11.	有幾張常用且必要的表：
+甲、	vc_gen_mcif.weekly_cif_snapshot是為了串出客戶所屬法金認養rm、區域中心等
+乙、	IPCODE、OCODE報表為AML規範行、職業別
+
+12. [cais base command rule]
+	甲、<@UNION START>，<@UNION END> ：用於包含要Union之Sql Command，需搭配第2項Tag使用。
+		<@_YYMM> ：指定交易檔之年月，
+   		如：BNS_DEP_FINANCIAL_TAX_0501請改成BNS_DEP_FINANCIAL_TAX<@_YYMM>。
+		<@_YYMM(1)> ：下一個月之交易檔資料；<@_YYMM(-1)>上一個月之交易檔資料。
+	乙、<@YYYYMMDD START>，<@YYYYMMDD END> ：指定日期條件區間，
+   		如：Acct_Open_Date BETWEEN <@YYYYMMDD START> AND <@YYYYMMDD END>。
+	丙、基本指令無法空白，若無基本指令內容請鍵入SELECT 1
+	丁、<@Branch>：
+    		代表使用者可查詢的分行集合，通常套用於報表結果的「分行」或業務分行欄位。
+	戊、<@CORPUNIT>：
+    		代表法金、外匯或區域中心之公司／單位範圍。
+
+13. SQL 內含敏資「輸出遮罩規則」，通常姓名、手機、地址等欄位因應法規需要遮罩
+
+下一階段再來煩惱：
+	主鍵、業務鍵、Join 鍵及資料顆粒度(ex: 關係1對多) 等欄位

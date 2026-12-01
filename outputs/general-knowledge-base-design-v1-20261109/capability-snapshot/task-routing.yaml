@@ -1,0 +1,234 @@
+snapshot_id: "GKB-ROUTING-v1"
+status: "FROZEN_DESIGN_FIT_INPUT"
+implementation_readiness: false
+profiles:
+  core:
+    document_public: "SUPPORTED_AS_PORTABLE_DESIGN"
+    document_private: "SUPPORTED_AS_PORTABLE_DESIGN"
+    structured_data_required: false
+  structured_extension:
+    default_state: "OFF"
+    core_dependency: false
+    execution_authority: "NOT_GRANTED"
+  reference_implementation:
+    technologies: ["Python", "SQLite", "LLM Task API"]
+    portability_status: "REFERENCE_ONLY_NOT_UNIVERSAL_PREREQUISITES"
+    direct_model_server_control: "PROHIBITED"
+
+evidence_basis:
+  - artifact_id: "GKB-SCENARIO-v1"
+    sha256: "2fa4592e9de3bb19d0ae731033a057dea88478ce8084086cdcc8c62707c1475b"
+  - artifact_id: "GKB-TRUST-v1"
+    sha256: "9d00f52706e8cfeee08faffd20b580face82cc7c5e5f93471264c395fde610f9"
+  - artifact_id: "GKB-ACCEPTANCE-v1"
+    sha256: "d9dc91c827a4d8c398063a7505991af54d0a5359528870070b29d7dbab2109e5"
+  - artifact_id: "GKB-DEFERRED-v1"
+    sha256: "144a3744b88e55b1030ffac4bfcbc91e7985ef0c855e8b6ed4097488d295e6db"
+  - artifact_id: "GKB-J1-INDEPENDENT-REVIEW"
+    sha256: "2728b3a1df89047db7ffeee2143df88660cf4f8e9a4acdf2fc0259b877fad9cd"
+
+measurement_state:
+  model_artifact: "UNBOUND"
+  hardware: "UNBOUND"
+  provider_api: "UNBOUND"
+  quantization: "UNBOUND"
+  prompt_template: "UNBOUND"
+  schema_tool_compatibility: "UNBOUND"
+  configured_context_ceiling: "UNBOUND"
+  measured_effective_context: "UNBOUND"
+  input_output_bands: "UNBOUND"
+  timeout: "UNBOUND"
+  retry_policy: "UNBOUND"
+  batch: "UNBOUND"
+  concurrency: "UNBOUND"
+  latency: "UNBOUND"
+  throughput: "UNBOUND"
+  memory_pressure: "UNBOUND"
+  quality_targets: "UNBOUND"
+  benchmark_run: "UNBOUND"
+  evidence_date: "UNBOUND"
+
+topology_contract:
+  logical_task: "versioned responsibility; not an invocation count"
+  invocation: "isolated execution for one admitted work item; cardinality is conditional and not fixed"
+  context: "minimum version-pinned evidence packet plus explicit instructions, schema, output reserve, and safety reserve"
+  resident_service: "reusable only after the exact configuration is eligible for each served task family"
+  concurrency: "measured per configuration, task family, packet band, and pressure condition; never inferred from logical tasks or agent count"
+  serial_reuse:
+    state: "CONDITIONAL_ON_MEASURED_TASK_FIT"
+    hidden_state_carryover: false
+    separate_lineage_per_invocation: true
+
+default_route_rules:
+  semantic_model:
+    eligibility: "INELIGIBLE"
+    admitted_work: "NONE_WHILE_INELIGIBLE"
+    reason: "No version-pinned configuration-specific task benchmark or measured capacity evidence exists"
+  deterministic_or_manual:
+    model_eligibility: "NOT_APPLICABLE"
+    readiness: "DEPENDENCY_GATED"
+    required_conditions:
+      - "version-pinned typed task contract and closed validator"
+      - "approved source, access, policy, interface, and owner inputs applicable to the route"
+      - "declared terminal states and append-only lineage"
+  no_fixed_call_count: true
+  no_external_strong_model_fallback: true
+  no_silent_truncation: true
+
+routes:
+  - task_family: "GKB-IMPORT-STRUCTURE-v1"
+    invocation_condition: "each admitted source version requiring deterministic extraction"
+    model_requirement: "NONE"
+    semantic_model_eligibility: "NOT_APPLICABLE"
+    deterministic_or_manual_route: "DEPENDENCY_GATED"
+    admission_requires:
+      - "approved source identity, version, hash/equivalent, access class, and retention class"
+      - "supported format and anchor-fidelity conformance"
+      - "typed output and deterministic validator"
+    isolated_context: "NOT_APPLICABLE_TO_MODEL"
+    concurrency_bound: "UNBOUND"
+    failure_actions: ["unsupported_format", "manual_processing", "reject"]
+
+  - task_family: "GKB-IMPORT-BOUNDARY-PROPOSAL-v1"
+    invocation_condition: "only when deterministic structure leaves boundary or support-context ambiguity"
+    model_requirement: "CONDITIONAL"
+    semantic_model_eligibility: "INELIGIBLE"
+    configuration_record: "UNBOUND"
+    deterministic_or_manual_route: "CURATOR_REVIEW_NOT_MODEL_GATED"
+    isolated_context: "REQUIRED_IF_SEMANTIC_ROUTE_BECOMES_ELIGIBLE"
+    context_budget: "UNBOUND"
+    concurrency_bound: "UNBOUND"
+    skip_state: "not_needed"
+    failure_actions: ["curator_review", "block_publication", "reject"]
+
+  - task_family: "GKB-IMPORT-MEMBERSHIP-PROPOSAL-v1"
+    invocation_condition: "when catalog-card or multi-index membership proposal is required"
+    model_requirement: "SEMANTIC_IF_ENABLED"
+    semantic_model_eligibility: "INELIGIBLE"
+    configuration_record: "UNBOUND"
+    deterministic_or_manual_route: "MANUAL_PROPOSAL_NOT_MODEL_GATED"
+    admission_requires:
+      - "version-pinned catalog semantics and logical-to-physical mapping"
+      - "curation risk policy, validator, and publication gate"
+    isolated_context: "REQUIRED_IF_SEMANTIC_ROUTE_BECOMES_ELIGIBLE"
+    context_budget: "UNBOUND"
+    concurrency_bound: "UNBOUND"
+    failure_actions: ["manual_proposal", "maintenance_queue", "block_publication"]
+
+  - task_family: "GKB-QUERY-CLARIFICATION-v1"
+    invocation_condition: "only for request-specific scope, time, audience, intent, or output ambiguity"
+    model_requirement: "CONDITIONAL"
+    semantic_model_eligibility: "INELIGIBLE"
+    configuration_record: "UNBOUND"
+    deterministic_or_manual_route: "RULE_OR_USER_INTERACTION_NOT_MODEL_GATED"
+    isolated_context: "REQUIRED_IF_SEMANTIC_ROUTE_BECOMES_ELIGIBLE"
+    context_budget: "UNBOUND"
+    concurrency_bound: "UNBOUND"
+    skip_state: "not_needed"
+    failure_actions: ["needs_user_input", "reject"]
+
+  - task_family: "GKB-QUERY-ROUTE-PROPOSAL-v1"
+    invocation_condition: "when route selection or bounded broadening is needed"
+    model_requirement: "SEMANTIC_IF_NO_APPROVED_EXPLICIT_ROUTE"
+    semantic_model_eligibility: "INELIGIBLE"
+    configuration_record: "UNBOUND"
+    deterministic_or_manual_route: "EXPLICIT_VERSIONED_POLICY_OR_MANUAL_SELECTION_DEPENDENCY_GATED"
+    admission_requires:
+      - "authorized profile and fixed snapshot"
+      - "versioned route semantics, broadening limits, access checks, and route validator"
+    isolated_context: "REQUIRED_IF_SEMANTIC_ROUTE_BECOMES_ELIGIBLE"
+    context_budget: "UNBOUND"
+    concurrency_bound: "UNBOUND"
+    failure_actions: ["manual_route_selection", "insufficient_evidence", "reject"]
+
+  - task_family: "GKB-QUERY-EVIDENCE-ASSESSMENT-v1"
+    invocation_condition: "after authorized retrieval when support, contradiction, gaps, or sufficiency require assessment"
+    model_requirement: "CONDITIONAL"
+    semantic_model_eligibility: "INELIGIBLE"
+    configuration_record: "UNBOUND"
+    deterministic_or_manual_route: "CLOSED_VALIDATOR_OR_HUMAN_GATE_DEPENDENCY_GATED"
+    admission_requires:
+      - "original question, fixed snapshot, hydrated evidence, source anchors, and support context"
+      - "closed verdict schema, consumed-evidence invariant, and validator"
+    isolated_context: "REQUIRED_IF_SEMANTIC_ROUTE_BECOMES_ELIGIBLE"
+    context_budget: "UNBOUND"
+    concurrency_bound: "UNBOUND"
+    failure_actions: ["insufficient_evidence", "contradiction", "human_functional_review", "reject"]
+
+  - task_family: "GKB-QUERY-ANSWER-DRAFT-v1"
+    invocation_condition: "only after evidence assessment admits a cited draft"
+    model_requirement: "SEMANTIC"
+    semantic_model_eligibility: "INELIGIBLE"
+    configuration_record: "UNBOUND"
+    deterministic_or_manual_route: "HUMAN_DRAFT_OR_SAFE_REJECTION_NOT_MODEL_GATED"
+    admission_requires:
+      - "original question and hydrated, clearly labeled evidence/support context"
+      - "fixed snapshot, exact source anchors, consumed-evidence list, closed output schema, and validator"
+    isolated_context: "REQUIRED"
+    context_budget: "UNBOUND"
+    concurrency_bound: "UNBOUND"
+    failure_actions: ["human_functional_review", "insufficient_evidence", "reject"]
+
+  - task_family: "GKB-EXT-QUERY-DRAFT-v1"
+    invocation_condition: "only when the structured extension is explicitly enabled and a draft is requested"
+    model_requirement: "SEMANTIC_IF_ENABLED"
+    semantic_model_eligibility: "INELIGIBLE"
+    configuration_record: "UNBOUND"
+    deterministic_or_manual_route: "MANUAL_DRAFT_WITH_SYNTAX_AND_SCOPE_VALIDATION_DEPENDENCY_GATED"
+    extension_default: "OFF"
+    admission_requires:
+      - "approved structured schema, field semantics, query language, scope, exclusions, sandbox, and interface"
+      - "syntax and scope validators plus separately approved execution authority"
+    draft_execution: "PROHIBITED_BY_DEFAULT"
+    isolated_context: "REQUIRED_IF_SEMANTIC_ROUTE_BECOMES_ELIGIBLE"
+    context_budget: "UNBOUND"
+    concurrency_bound: "UNBOUND"
+    failure_actions: ["extension_off", "manual_draft", "reject"]
+
+downstream_contract_requirements:
+  budget_fields:
+    - "configured context ceiling"
+    - "measured effective task context under declared batch/concurrency pressure"
+    - "instruction allowance"
+    - "schema allowance"
+    - "evidence-input allowance"
+    - "output reserve"
+    - "safety reserve"
+    - "input/output packet bands"
+  scheduling_fields:
+    - "timeout"
+    - "retry class and finite limit"
+    - "batch and concurrency"
+    - "queue or rejection behavior"
+  evidence_fields:
+    - "exact configuration and capability-record versions"
+    - "task contract, prompt, schema, validator, benchmark, and fixture versions"
+    - "approved run ID, date, sample count, metrics, thresholds, failures, and evidence reference"
+  invariant: "instructions + schema + evidence allowance + output reserve + safety reserve <= measured effective task context under declared concurrency"
+  current_numeric_values: "UNBOUND"
+
+fail_closed_rules:
+  - condition: "missing or mismatched configuration-specific benchmark"
+    route_state: "INELIGIBLE"
+    action: "reject semantic route and use only a dependency-satisfied deterministic/manual exit"
+  - condition: "task, prompt, schema, validator, risk class, or configuration version mismatch"
+    route_state: "INELIGIBLE"
+    action: "pin compatible versions and re-benchmark"
+  - condition: "context envelope absent or exceeded"
+    route_state: "INELIGIBLE_OR_OUT_OF_ENVELOPE"
+    action: "deterministically reduce or re-decompose into new isolated invocations; otherwise manual gate or reject"
+  - condition: "capacity unavailable or concurrency bound absent"
+    route_state: "UNAVAILABLE"
+    action: "queue only under an approved policy; otherwise reject or manual gate"
+  - condition: "observed drift or failure breaches an approved gate"
+    route_state: "INELIGIBLE"
+    action: "withdraw affected route, preserve history, investigate, and issue new evidence version"
+  - condition: "structured extension dependencies absent"
+    route_state: "EXTENSION_OFF"
+    action: "continue document-core design without the extension"
+
+drift_triggers:
+  - "model artifact, hardware, provider/API, quantization, template, or serving change"
+  - "configured/effective context, batch, concurrency, timeout, retry, latency, throughput, memory, or failure change"
+  - "task contract, prompt, schema/tool compatibility, validator, policy, benchmark, target, or fixture change"
+  - "new observed quality, safety, access, context, or capacity failure"

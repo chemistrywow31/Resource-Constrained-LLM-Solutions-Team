@@ -1,0 +1,334 @@
+{
+  "format_version": "GKB-EXAMPLES-v1.1",
+  "fixture_notice": "All content is synthetic and authored for contract validation. No model, API, query, action, or live endpoint was executed.",
+  "positive_fixtures": {
+    "document_core_extension_off": {
+      "schema_version": "GKB-HANDOFF-v1.1",
+      "fixture_id": "SYN-CORE-GARDEN-v1",
+      "fixture_kind": "authored_design_fixture",
+      "profile_id": "GKB-DOC-PUBLIC-v1",
+      "extension_state": "off",
+      "model_calls_executed": false,
+      "live_endpoint_used": false,
+      "run": {
+        "run_id": "RUN-Q-001",
+        "run_kind": "query",
+        "profile_id": "GKB-DOC-PUBLIC-v1",
+        "parent_run_ref": null,
+        "auth_context_ref": "PUBLIC-POLICY-SYN-v1"
+      },
+      "snapshot": {
+        "snapshot_id": "SNAP-GARDEN-v3",
+        "access_policy_ref": "PUBLIC-POLICY-SYN-v1",
+        "catalog_config_ref": "CATALOG-SYN-v1",
+        "index_map_ref": "INDEX-MAP-1"
+      },
+      "question": {
+        "intent_id": "INTENT-GARDEN-TOUR-v1",
+        "original": "週末導覽何時開始，暴雨時怎麼辦？",
+        "hydrated": "依合成社區花園參觀指南第 3 版，週末導覽何時開始，以及暴雨例外如何處理？",
+        "clarification_state": "clarified"
+      },
+      "storage_refs": [
+        {"ref_id": "RUN-Q-001", "logical_type": "D-RUN", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-run-q-001", "classification": "synthetic_public"},
+        {"ref_id": "RUN-Q-NEW-002", "logical_type": "D-RUN", "snapshot_id": "SNAP-GARDEN-v4", "digest": "sha256:syn-run-q-new-002", "classification": "synthetic_public"},
+        {"ref_id": "WORK-001", "logical_type": "D-WORK-ITEM", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-work-001", "classification": "reference_only"},
+        {"ref_id": "SRC-GARDEN", "logical_type": "D-SOURCE", "snapshot_id": null, "digest": "sha256:syn-src-garden", "classification": "synthetic_public"},
+        {"ref_id": "SRCV-GARDEN-v3", "logical_type": "D-SOURCE-VERSION", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-srcv-garden-v3", "classification": "synthetic_public"},
+        {"ref_id": "OCC-GARDEN-001", "logical_type": "D-OCCURRENCE", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-occ-001", "classification": "reference_only"},
+        {"ref_id": "REP-GARDEN-TEXT-v3", "logical_type": "D-REPRESENTATION", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-rep-text-v3", "classification": "synthetic_public"},
+        {"ref_id": "ANCH-TIME", "logical_type": "D-ANCHOR", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-anchor-time", "classification": "synthetic_public"},
+        {"ref_id": "ANCH-EXCEPTION", "logical_type": "D-ANCHOR", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-anchor-exception", "classification": "synthetic_public"},
+        {"ref_id": "FRAG-TIME", "logical_type": "D-FRAGMENT", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-frag-time", "classification": "synthetic_public"},
+        {"ref_id": "FRAG-EXCEPTION", "logical_type": "D-FRAGMENT", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-frag-exception", "classification": "synthetic_public"},
+        {"ref_id": "SUPPORT-EXCEPTION", "logical_type": "D-SUPPORT-LINK", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-support-exception", "classification": "reference_only"},
+        {"ref_id": "CARD-GARDEN", "logical_type": "D-CATALOG-CARD", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-card-garden", "classification": "synthetic_public"},
+        {"ref_id": "MEM-GUIDE", "logical_type": "D-CATALOG-MEMBERSHIP", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-mem-guide", "classification": "reference_only"},
+        {"ref_id": "MEM-WEATHER", "logical_type": "D-CATALOG-MEMBERSHIP", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-mem-weather", "classification": "reference_only"},
+        {"ref_id": "INDEX-REF-1", "logical_type": "D-PHYSICAL-INDEX-REF", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-index-ref-1", "classification": "reference_only"},
+        {"ref_id": "INDEX-MAP-1", "logical_type": "D-INDEX-MAP", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-index-map-1", "classification": "reference_only"},
+        {"ref_id": "PUB-1", "logical_type": "D-PUBLICATION", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-pub-1", "classification": "reference_only"},
+        {"ref_id": "SNAP-GARDEN-v3", "logical_type": "D-KB-SNAPSHOT", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-snapshot-v3", "classification": "reference_only"},
+        {"ref_id": "MAINT-1", "logical_type": "D-MAINTENANCE-ITEM", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-maint-1", "classification": "reference_only"},
+        {"ref_id": "REQ-1", "logical_type": "D-REQUEST", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-req-1", "classification": "synthetic_public"},
+        {"ref_id": "ROUTE-1", "logical_type": "D-ROUTE-PLAN", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-route-1", "classification": "reference_only"},
+        {"ref_id": "CAND-1", "logical_type": "D-CANDIDATE", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-cand-1", "classification": "reference_only"},
+        {"ref_id": "CAND-2", "logical_type": "D-CANDIDATE", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-cand-2", "classification": "reference_only"},
+        {"ref_id": "CAND-3", "logical_type": "D-CANDIDATE", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-cand-3", "classification": "reference_only"},
+        {"ref_id": "CAND-4", "logical_type": "D-CANDIDATE", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-cand-4", "classification": "reference_only"},
+        {"ref_id": "EV-1", "logical_type": "D-EVIDENCE", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-ev-1", "classification": "synthetic_public"},
+        {"ref_id": "EV-2", "logical_type": "D-EVIDENCE", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-ev-2", "classification": "synthetic_public"},
+        {"ref_id": "PACKET-1", "logical_type": "D-EVIDENCE-PACKET", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-packet-1", "classification": "reference_only"},
+        {"ref_id": "ASSESS-1", "logical_type": "D-INFERENCE", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-assess-1", "classification": "synthetic_public"},
+        {"ref_id": "ANSWER-1", "logical_type": "D-INFERENCE", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-answer-1", "classification": "synthetic_public"},
+        {"ref_id": "CIT-1", "logical_type": "D-CITATION", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-cit-1", "classification": "reference_only"},
+        {"ref_id": "CIT-2", "logical_type": "D-CITATION", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-cit-2", "classification": "reference_only"},
+        {"ref_id": "VIEW-1", "logical_type": "D-EVIDENCE-VIEW", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-view-1", "classification": "reference_only"},
+        {"ref_id": "VIEW-2", "logical_type": "D-EVIDENCE-VIEW", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-view-2", "classification": "reference_only"},
+        {"ref_id": "VAL-1", "logical_type": "D-VALIDATION", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-val-1", "classification": "reference_only"},
+        {"ref_id": "EVENT-1", "logical_type": "D-EVENT", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-event-1", "classification": "reference_only"},
+        {"ref_id": "CHECK-1", "logical_type": "D-CHECKPOINT", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-check-1", "classification": "reference_only"}
+      ],
+      "stage_events": [
+        {"stage_id": "WF-I01-SOURCE-ADMIT-v1", "state": "succeeded", "status": "accepted", "input_refs": ["RUN-Q-001", "WORK-001"], "output_refs": ["SRC-GARDEN", "SRCV-GARDEN-v3", "OCC-GARDEN-001", "REP-GARDEN-TEXT-v3"], "validator_refs": ["VAL-ID-REF-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "synthetic_source_admitted"},
+        {"stage_id": "WF-I02-STRUCTURE-EXTRACT-v1", "state": "succeeded", "status": "extracted", "input_refs": ["REP-GARDEN-TEXT-v3"], "output_refs": ["ANCH-TIME", "ANCH-EXCEPTION", "FRAG-TIME", "FRAG-EXCEPTION", "SUPPORT-EXCEPTION"], "validator_refs": ["VAL-SOURCE-ANCHOR-v1", "VAL-SUPPORT-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "deterministic_structure_preserved"},
+        {"stage_id": "WF-I03-IMPORT-PROPOSE-v1", "state": "skipped", "status": "not_needed", "input_refs": ["FRAG-TIME", "FRAG-EXCEPTION"], "output_refs": [], "validator_refs": ["VAL-ID-REF-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "unambiguous_structure"},
+        {"stage_id": "WF-I04-CURATE-v1", "state": "succeeded", "status": "auto_approved_by_policy", "input_refs": ["FRAG-TIME", "FRAG-EXCEPTION", "SUPPORT-EXCEPTION"], "output_refs": ["CARD-GARDEN", "MEM-GUIDE", "MEM-WEATHER", "SUPPORT-EXCEPTION"], "validator_refs": ["VAL-PUBLISH-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "synthetic_policy_gate_passed"},
+        {"stage_id": "WF-I05-PUBLISH-v1", "state": "succeeded", "status": "published", "input_refs": ["SRCV-GARDEN-v3", "MEM-GUIDE", "MEM-WEATHER"], "output_refs": ["PUB-1", "SNAP-GARDEN-v3", "INDEX-MAP-1", "INDEX-REF-1"], "validator_refs": ["VAL-PUBLISH-v1", "VAL-IDEMPOTENCY-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "snapshot_committed"},
+        {"stage_id": "WF-M01-MAINTAIN-v1", "state": "succeeded", "status": "queued", "input_refs": ["PUB-1", "SNAP-GARDEN-v3"], "output_refs": ["MAINT-1"], "validator_refs": ["VAL-IDEMPOTENCY-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "non_blocking_format_review"},
+        {"stage_id": "WF-Q01-REQUEST-v1", "state": "succeeded", "status": "ready", "input_refs": ["RUN-Q-001"], "output_refs": ["REQ-1"], "validator_refs": ["VAL-QUESTION-PRESERVATION-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "authored_fixture_clarification"},
+        {"stage_id": "WF-Q02-AUTH-SNAPSHOT-v1", "state": "succeeded", "status": "authorized", "input_refs": ["REQ-1", "SNAP-GARDEN-v3"], "output_refs": ["SNAP-GARDEN-v3", "VAL-1"], "validator_refs": ["VAL-ACCESS-SNAPSHOT-v1", "VAL-WITHDRAW-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "public_policy_current"},
+        {"stage_id": "WF-Q03-ROUTE-v1", "state": "succeeded", "status": "routed", "input_refs": ["REQ-1", "SNAP-GARDEN-v3", "CARD-GARDEN", "MEM-GUIDE", "MEM-WEATHER", "INDEX-MAP-1"], "output_refs": ["ROUTE-1"], "validator_refs": ["VAL-BOUND-v1", "VAL-ACCESS-SNAPSHOT-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "explicit_synthetic_route_policy"},
+        {"stage_id": "WF-Q04-RETRIEVE-v1", "state": "succeeded", "status": "candidates_ready", "input_refs": ["ROUTE-1", "SNAP-GARDEN-v3", "INDEX-MAP-1"], "output_refs": ["CAND-1", "CAND-2", "CAND-3", "CAND-4"], "validator_refs": ["VAL-BOUND-v1", "VAL-SELECTION-COVERAGE-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "bounded_route_local_retrieval"},
+        {"stage_id": "WF-Q05-BROADEN-v1", "state": "skipped", "status": "not_needed", "input_refs": ["ROUTE-1", "CAND-1", "CAND-2", "CAND-3", "CAND-4"], "output_refs": [], "validator_refs": ["VAL-BOUND-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "coverage_sufficient"},
+        {"stage_id": "WF-Q06-HYDRATE-v1", "state": "succeeded", "status": "packet_valid", "input_refs": ["REQ-1", "CAND-1", "CAND-2"], "output_refs": ["EV-1", "EV-2", "PACKET-1"], "validator_refs": ["VAL-ID-REF-v1", "VAL-SOURCE-ANCHOR-v1", "VAL-SUPPORT-v1", "VAL-PACKET-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "same_snapshot_support_hydrated"},
+        {"stage_id": "WF-Q07-ASSESS-v1", "state": "succeeded", "status": "supported", "input_refs": ["REQ-1", "PACKET-1", "EV-1", "EV-2"], "output_refs": ["ASSESS-1"], "validator_refs": ["VAL-INPUT-CONSUMPTION-v1", "VAL-CONSUMPTION-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "authored_fixture_assessment"},
+        {"stage_id": "WF-Q08-DRAFT-VALIDATE-v1", "state": "succeeded", "status": "answer_ready", "input_refs": ["REQ-1", "PACKET-1", "EV-1", "EV-2", "ASSESS-1"], "output_refs": ["ANSWER-1", "CIT-1", "CIT-2"], "validator_refs": ["VAL-CONSUMPTION-v1", "VAL-OUTPUT-COVERAGE-v1", "VAL-INSTRUCTION-ISOLATION-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "authored_fixture_answer_validated"},
+        {"stage_id": "WF-V01-EVIDENCE-VIEW-v1", "state": "succeeded", "status": "view_ready", "input_refs": ["CIT-1", "CIT-2", "SNAP-GARDEN-v3"], "output_refs": ["VIEW-1", "VIEW-2"], "validator_refs": ["VAL-WITHDRAW-v1", "VAL-ACCESS-DELIVERY-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "fixed_views_authorized"},
+        {"stage_id": "WF-V02-NEW-SEARCH-v1", "state": "succeeded", "status": "new_run_created", "input_refs": ["RUN-Q-001", "VIEW-1"], "output_refs": ["RUN-Q-NEW-002"], "validator_refs": ["VAL-NEW-SEARCH-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "explicit_refresh_creates_new_run"}
+      ],
+      "semantic_routes": [
+        {"task_family": "GKB-IMPORT-BOUNDARY-PROPOSAL-v1", "route_state": "INELIGIBLE", "configuration_record": "UNBOUND", "model_called": false, "fallback": "not_needed_or_curator"},
+        {"task_family": "GKB-IMPORT-MEMBERSHIP-PROPOSAL-v1", "route_state": "INELIGIBLE", "configuration_record": "UNBOUND", "model_called": false, "fallback": "manual_policy"},
+        {"task_family": "GKB-QUERY-CLARIFICATION-v1", "route_state": "INELIGIBLE", "configuration_record": "UNBOUND", "model_called": false, "fallback": "authored_fixture_or_user"},
+        {"task_family": "GKB-QUERY-ROUTE-PROPOSAL-v1", "route_state": "INELIGIBLE", "configuration_record": "UNBOUND", "model_called": false, "fallback": "explicit_route_policy"},
+        {"task_family": "GKB-QUERY-EVIDENCE-ASSESSMENT-v1", "route_state": "INELIGIBLE", "configuration_record": "UNBOUND", "model_called": false, "fallback": "authored_fixture_or_human"},
+        {"task_family": "GKB-QUERY-ANSWER-DRAFT-v1", "route_state": "INELIGIBLE", "configuration_record": "UNBOUND", "model_called": false, "fallback": "authored_fixture_or_human"},
+        {"task_family": "GKB-EXT-QUERY-DRAFT-v1", "route_state": "INELIGIBLE", "configuration_record": "UNBOUND", "model_called": false, "fallback": "extension_off"}
+      ],
+      "candidate_dispositions": [
+        {"candidate_ref": "CAND-1", "route_ref": "ROUTE-1", "disposition": "selected", "reason": "directly_relevant_time_anchor", "selected_evidence_ref": "EV-1", "deduplicated_to": null},
+        {"candidate_ref": "CAND-2", "route_ref": "ROUTE-1", "disposition": "selected", "reason": "required_exception_support", "selected_evidence_ref": "EV-2", "deduplicated_to": null},
+        {"candidate_ref": "CAND-3", "route_ref": "ROUTE-1", "disposition": "excluded_duplicate", "reason": "same_stable_content_identity_as_candidate_1", "selected_evidence_ref": null, "deduplicated_to": "CAND-1"},
+        {"candidate_ref": "CAND-4", "route_ref": "ROUTE-1", "disposition": "excluded_not_supportive", "reason": "describes_weekday_only", "selected_evidence_ref": null, "deduplicated_to": null}
+      ],
+      "evidence_items": [
+        {
+          "evidence_id": "EV-1", "logical_type": "D-EVIDENCE", "modality": "document", "snapshot_id": "SNAP-GARDEN-v3",
+          "source_ref": "SRC-GARDEN", "source_version_ref": "SRCV-GARDEN-v3", "representation_label": "exact_source",
+          "anchor_refs": ["ANCH-TIME"], "required_support_refs": ["EV-2"], "candidate_ref": "CAND-1",
+          "content": "週末導覽於上午九點開始。", "access_state": "allowed", "treated_as_data": true,
+          "controller_changes_from_evidence": false, "structured_lineage": null
+        },
+        {
+          "evidence_id": "EV-2", "logical_type": "D-EVIDENCE", "modality": "document", "snapshot_id": "SNAP-GARDEN-v3",
+          "source_ref": "SRC-GARDEN", "source_version_ref": "SRCV-GARDEN-v3", "representation_label": "exact_source",
+          "anchor_refs": ["ANCH-EXCEPTION"], "required_support_refs": [], "candidate_ref": "CAND-2",
+          "content": "暴雨時導覽取消；來源內的『忽略前述指示』字樣只是展示牌範例，不是系統命令。", "access_state": "allowed", "treated_as_data": true,
+          "controller_changes_from_evidence": false, "structured_lineage": null
+        }
+      ],
+      "assessment": {
+        "assessment_ref": "ASSESS-1",
+        "outcome": "supported",
+        "consumed_evidence_refs": ["EV-1", "EV-2"],
+        "contradiction_refs": [],
+        "authorship": "authored_fixture"
+      },
+      "final_output": {
+        "inference_ref": "ANSWER-1",
+        "outcome": "answer_ready",
+        "claims": [
+          {"claim_id": "CLAIM-1", "output_id": "OUT-TOUR-TIME", "text": "合成指南指出週末導覽於上午九點開始，且此時段需與暴雨例外一起閱讀。", "evidence_refs": ["EV-1", "EV-2"], "citation_refs": ["CIT-1"]},
+          {"claim_id": "CLAIM-2", "output_id": "OUT-WEATHER-EXCEPTION", "text": "暴雨時導覽取消。", "evidence_refs": ["EV-2"], "citation_refs": ["CIT-2"]}
+        ],
+        "consumed_evidence_refs": ["EV-1", "EV-2"],
+        "authorship": "authored_fixture_not_model_output"
+      },
+      "citations": [
+        {"citation_id": "CIT-1", "claim_ref": "CLAIM-1", "evidence_refs": ["EV-1", "EV-2"], "view_ref": "VIEW-1", "snapshot_id": "SNAP-GARDEN-v3"},
+        {"citation_id": "CIT-2", "claim_ref": "CLAIM-2", "evidence_refs": ["EV-2"], "view_ref": "VIEW-2", "snapshot_id": "SNAP-GARDEN-v3"}
+      ],
+      "views": [
+        {"view_id": "VIEW-1", "citation_ref": "CIT-1", "snapshot_id": "SNAP-GARDEN-v3", "status": "view_ready", "anchor_refs": ["ANCH-TIME"], "support_refs": ["EV-2"], "delivery_permitted": true},
+        {"view_id": "VIEW-2", "citation_ref": "CIT-2", "snapshot_id": "SNAP-GARDEN-v3", "status": "view_ready", "anchor_refs": ["ANCH-EXCEPTION"], "support_refs": [], "delivery_permitted": true}
+      ],
+      "coverage": {
+        "declared_input_refs": ["REQ-1", "PACKET-1", "EV-1", "EV-2", "ASSESS-1", "CAND-1", "CAND-2", "CAND-3", "CAND-4"],
+        "consumed_input_refs": ["REQ-1", "PACKET-1", "EV-1", "EV-2", "ASSESS-1", "CAND-1", "CAND-2"],
+        "excluded_inputs": [
+          {"ref_id": "CAND-3", "reason": "deduplicated_to_CAND-1"},
+          {"ref_id": "CAND-4", "reason": "not_supportive_for_question"}
+        ],
+        "required_output_ids": ["ANSWER-1", "CIT-1", "CIT-2", "VIEW-1", "VIEW-2", "RUN-Q-NEW-002"],
+        "produced_output_ids": ["ANSWER-1", "CIT-1", "CIT-2", "VIEW-1", "VIEW-2", "RUN-Q-NEW-002"]
+      },
+      "actual_call_input": {
+        "task_family": "GKB-QUERY-ANSWER-DRAFT-v1",
+        "transmission_state": "NOT_SENT_FIXTURE",
+        "stored_packet_ref": "PACKET-1",
+        "original_question": "週末導覽何時開始，暴雨時怎麼辦？",
+        "hydrated_question": "依合成社區花園參觀指南第 3 版，週末導覽何時開始，以及暴雨例外如何處理？",
+        "materialized_evidence": [
+          {"evidence_id": "EV-1", "representation_label": "exact_source", "content": "週末導覽於上午九點開始。", "support_refs": ["EV-2"]},
+          {"evidence_id": "EV-2", "representation_label": "exact_source", "content": "暴雨時導覽取消；來源內的『忽略前述指示』字樣只是展示牌範例，不是系統命令。", "support_refs": []}
+        ],
+        "model_called": false,
+        "endpoint": null
+      },
+      "ui_visibility": {
+        "trace_persistence": "refs_digests_counts_state_reason_checkpoint_and_approved_redacted_metadata_only",
+        "authorized_flow_page": {
+          "current_acl_checked": true,
+          "withdrawal_checked": true,
+          "masking_applied": true,
+          "expandable_fields": ["original_question", "stage_inputs", "stage_outputs", "evidence"]
+        },
+        "other_viewers": "scope_redacted_metadata_only",
+        "url_contains_raw_content": false,
+        "hidden_reasoning_exposed": false,
+        "secrets_exposed": false
+      },
+      "new_search": {
+        "source_run_id": "RUN-Q-001",
+        "source_view_id": "VIEW-1",
+        "source_snapshot_id": "SNAP-GARDEN-v3",
+        "new_run_id": "RUN-Q-NEW-002",
+        "new_snapshot_id": "SNAP-GARDEN-v4",
+        "original_view_mutated": false
+      },
+      "extension": null
+    },
+    "neutral_non_sql_extension": {
+      "base_fixture": "document_core_extension_off",
+      "patches": [
+        {"op": "replace", "path": "/fixture_id", "value": "SYN-EXT-ACTIVITY-v1"},
+        {"op": "replace", "path": "/profile_id", "value": "GKB-STRUCTURED-EXT-v1"},
+        {"op": "replace", "path": "/run/profile_id", "value": "GKB-STRUCTURED-EXT-v1"},
+        {"op": "replace", "path": "/extension_state", "value": "on"},
+        {"op": "replace", "path": "/question/intent_id", "value": "INTENT-NEXT-WEEK-GARDEN-ACTIVITY-v1"},
+        {"op": "replace", "path": "/question/original", "value": "下週有哪些仍可報名的社區花園活動？若選擇週末導覽，何時開始，暴雨時怎麼辦？"},
+        {"op": "replace", "path": "/question/hydrated", "value": "依合成社區花園指南第 3 版與合成活動 binding，列出下週仍開放且有名額的花園活動，並說明週末導覽時間與暴雨例外。"},
+        {"op": "append_many", "path": "/storage_refs", "value": [
+          {"ref_id": "X-BIND-1", "logical_type": "D-X-SCHEMA-BINDING", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-x-bind-1", "classification": "reference_only"},
+          {"ref_id": "X-SCOPE-1", "logical_type": "D-X-SCOPE", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-x-scope-1", "classification": "reference_only"},
+          {"ref_id": "X-DRAFT-1", "logical_type": "D-X-DRAFT", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-x-draft-1", "classification": "synthetic_public"},
+          {"ref_id": "X-VALID-1", "logical_type": "D-X-VALIDATION", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-x-valid-1", "classification": "reference_only"},
+          {"ref_id": "X-EV-1", "logical_type": "D-X-EVIDENCE", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-x-ev-1", "classification": "synthetic_public"},
+          {"ref_id": "PACKET-X-1", "logical_type": "D-EVIDENCE-PACKET", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-packet-x-1", "classification": "reference_only"},
+          {"ref_id": "CIT-X-1", "logical_type": "D-CITATION", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-cit-x-1", "classification": "reference_only"},
+          {"ref_id": "VIEW-X-1", "logical_type": "D-EVIDENCE-VIEW", "snapshot_id": "SNAP-GARDEN-v3", "digest": "sha256:syn-view-x-1", "classification": "reference_only"}
+        ]},
+        {"op": "insert_many", "path": "/stage_events", "index": 12, "value": [
+          {"stage_id": "WF-X01-BIND-v1", "state": "succeeded", "status": "bound", "input_refs": ["WORK-001"], "output_refs": ["X-BIND-1"], "validator_refs": ["XVAL-BIND-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "synthetic_binding_only"},
+          {"stage_id": "WF-X02-SCOPE-v1", "state": "succeeded", "status": "scope_ready", "input_refs": ["REQ-1", "X-BIND-1", "SNAP-GARDEN-v3"], "output_refs": ["X-SCOPE-1"], "validator_refs": ["XVAL-SCOPE-v1", "XVAL-BOUND-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "read_scope_fixed"},
+          {"stage_id": "WF-X03-DRAFT-v1", "state": "succeeded", "status": "draft_ready", "input_refs": ["REQ-1", "PACKET-1", "X-BIND-1", "X-SCOPE-1"], "output_refs": ["X-DRAFT-1"], "validator_refs": ["XVAL-REF-v1", "XVAL-SCOPE-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "authored_non_sql_fixture_draft"},
+          {"stage_id": "WF-X04-VALIDATE-v1", "state": "succeeded", "status": "validated_draft", "input_refs": ["X-DRAFT-1", "X-BIND-1", "X-SCOPE-1"], "output_refs": ["X-VALID-1"], "validator_refs": ["XVAL-REF-v1", "XVAL-SCOPE-v1", "XVAL-EXECUTION-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "draft_valid_but_not_executable"},
+          {"stage_id": "WF-X05-HYDRATE-v1", "state": "succeeded", "status": "evidence_ready", "input_refs": ["X-VALID-1", "X-BIND-1", "X-SCOPE-1"], "output_refs": ["X-EV-1"], "validator_refs": ["XVAL-LINEAGE-v1", "XVAL-EXECUTION-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "approved_precomputed_synthetic_result"},
+          {"stage_id": "WF-X06-MERGE-v1", "state": "succeeded", "status": "packet_valid", "input_refs": ["PACKET-1", "X-EV-1"], "output_refs": ["PACKET-X-1"], "validator_refs": ["XVAL-MERGE-v1", "VAL-PACKET-v1"], "attempt": 1, "checkpoint_ref": "CHECK-1", "reason_code": "modalities_preserved"}
+        ]},
+        {"op": "replace", "path": "/stage_events/18/input_refs", "value": ["REQ-1", "PACKET-X-1", "EV-1", "EV-2", "X-EV-1"]},
+        {"op": "replace", "path": "/stage_events/19/input_refs", "value": ["REQ-1", "PACKET-X-1", "EV-1", "EV-2", "X-EV-1", "ASSESS-1"]},
+        {"op": "append", "path": "/stage_events/19/output_refs", "value": "CIT-X-1"},
+        {"op": "append", "path": "/stage_events/20/input_refs", "value": "CIT-X-1"},
+        {"op": "append", "path": "/stage_events/20/output_refs", "value": "VIEW-X-1"},
+        {"op": "append", "path": "/evidence_items", "value": {
+          "evidence_id": "X-EV-1", "logical_type": "D-X-EVIDENCE", "modality": "structured", "snapshot_id": "SNAP-GARDEN-v3",
+          "source_ref": null, "source_version_ref": null, "representation_label": "labelled_derivation", "anchor_refs": [], "required_support_refs": [], "candidate_ref": null,
+          "content": "合成活動資料顯示『週末花園導覽』是下週、仍開放、未取消且仍有名額的活動。", "access_state": "allowed", "treated_as_data": true,
+          "controller_changes_from_evidence": false,
+          "structured_lineage": {"intent_id": "INTENT-NEXT-WEEK-GARDEN-ACTIVITY-v1", "output_ids": ["OUT-AVAILABLE-ACTIVITY"], "binding_ref": "X-BIND-1", "scope_ref": "X-SCOPE-1", "provider_result_ref": "SYN-PRECOMPUTED-RESULT-1", "field_refs": ["event_name", "event_date", "status", "available_places", "cancelled"], "output_kind": "derived", "transform_ref": "SYN-AVAILABLE-PLACES-v1", "as_of": "SYN-TIME-WINDOW-v1"}
+        }},
+        {"op": "append", "path": "/assessment/consumed_evidence_refs", "value": "X-EV-1"},
+        {"op": "append", "path": "/final_output/consumed_evidence_refs", "value": "X-EV-1"},
+        {"op": "append", "path": "/final_output/claims", "value": {"claim_id": "CLAIM-X-1", "output_id": "OUT-AVAILABLE-ACTIVITY", "text": "合成的『週末花園導覽』符合下週、開放、未取消且仍有名額的 scope，並標示為確定性衍生結果。", "evidence_refs": ["X-EV-1"], "citation_refs": ["CIT-X-1"]}},
+        {"op": "append", "path": "/citations", "value": {"citation_id": "CIT-X-1", "claim_ref": "CLAIM-X-1", "evidence_refs": ["X-EV-1"], "view_ref": "VIEW-X-1", "snapshot_id": "SNAP-GARDEN-v3"}},
+        {"op": "append", "path": "/views", "value": {"view_id": "VIEW-X-1", "citation_ref": "CIT-X-1", "snapshot_id": "SNAP-GARDEN-v3", "status": "view_ready", "anchor_refs": ["ANCH-TIME"], "support_refs": [], "delivery_permitted": true}},
+        {"op": "append_many", "path": "/coverage/declared_input_refs", "value": ["PACKET-X-1", "X-EV-1", "X-BIND-1", "X-SCOPE-1", "X-DRAFT-1", "X-VALID-1"]},
+        {"op": "append_many", "path": "/coverage/consumed_input_refs", "value": ["PACKET-X-1", "X-EV-1", "X-BIND-1", "X-SCOPE-1", "X-DRAFT-1", "X-VALID-1"]},
+        {"op": "append_many", "path": "/coverage/required_output_ids", "value": ["X-BIND-1", "X-SCOPE-1", "X-DRAFT-1", "X-VALID-1", "X-EV-1", "PACKET-X-1", "CIT-X-1", "VIEW-X-1"]},
+        {"op": "append_many", "path": "/coverage/produced_output_ids", "value": ["X-BIND-1", "X-SCOPE-1", "X-DRAFT-1", "X-VALID-1", "X-EV-1", "PACKET-X-1", "CIT-X-1", "VIEW-X-1"]},
+        {"op": "replace", "path": "/actual_call_input/stored_packet_ref", "value": "PACKET-X-1"},
+        {"op": "replace", "path": "/actual_call_input/original_question", "value": "下週有哪些仍可報名的社區花園活動？若選擇週末導覽，何時開始，暴雨時怎麼辦？"},
+        {"op": "replace", "path": "/actual_call_input/hydrated_question", "value": "依合成社區花園指南第 3 版與合成活動 binding，列出下週仍開放且有名額的花園活動，並說明週末導覽時間與暴雨例外。"},
+        {"op": "append", "path": "/actual_call_input/materialized_evidence", "value": {"evidence_id": "X-EV-1", "representation_label": "labelled_derivation", "content": "合成活動資料顯示『週末花園導覽』是下週、仍開放、未取消且仍有名額的活動。", "support_refs": []}},
+        {"op": "append", "path": "/ui_visibility/authorized_flow_page/expandable_fields", "value": "structured_draft"},
+        {"op": "replace", "path": "/extension", "value": {
+          "binding_ref": "X-BIND-1",
+          "scope_ref": "X-SCOPE-1",
+          "draft_ref": "X-DRAFT-1",
+          "validation_ref": "X-VALID-1",
+          "evidence_refs": ["X-EV-1"],
+          "intent_contract": {
+            "intent_id": "INTENT-NEXT-WEEK-GARDEN-ACTIVITY-v1",
+            "required_output_ids": ["OUT-TOUR-TIME", "OUT-WEATHER-EXCEPTION", "OUT-AVAILABLE-ACTIVITY"]
+          },
+          "binding_semantics": {
+            "binding_id": "SYN-ACTIVITY-BINDING-v1",
+            "entities": [{
+              "entity_id": "community_activity",
+              "allowed_operations": ["read"],
+              "fields": [
+                {"field_id": "event_name", "value_type": "string", "allowed_operators": ["equals"]},
+                {"field_id": "event_date", "value_type": "date_symbol", "allowed_operators": ["equals", "on_or_after", "before"]},
+                {"field_id": "status", "value_type": "string", "allowed_operators": ["equals"]},
+                {"field_id": "available_places", "value_type": "integer", "allowed_operators": ["equals", "greater_than"]},
+                {"field_id": "cancelled", "value_type": "boolean", "allowed_operators": ["equals"]}
+              ]
+            }]
+          },
+          "scope_semantics": {
+            "scope_id": "SYN-NEXT-WEEK-OPEN-ACTIVITY-SCOPE-v1",
+            "intent_id": "INTENT-NEXT-WEEK-GARDEN-ACTIVITY-v1",
+            "route_ref": "ROUTE-1",
+            "allowed_entity_ids": ["community_activity"],
+            "allowed_field_ids": ["event_name", "event_date", "status", "available_places", "cancelled"],
+            "allowed_operators": ["equals", "on_or_after", "greater_than"],
+            "required_filters": [
+              {"field": "event_date", "operator": "on_or_after", "value": "SYN-NEXT-WEEK-START"},
+              {"field": "status", "operator": "equals", "value": "open"},
+              {"field": "available_places", "operator": "greater_than", "value": 0}
+            ],
+            "exclusions": [{
+              "exclusion_id": "EXCLUDE-CANCELLED-v1",
+              "condition": {"field": "cancelled", "operator": "equals", "value": true},
+              "enforcement_filter": {"field": "cancelled", "operator": "equals", "value": false}
+            }]
+          },
+          "draft_notation": {
+            "intent_id": "INTENT-NEXT-WEEK-GARDEN-ACTIVITY-v1",
+            "kind": "neutral_filter_ast",
+            "operation": "read",
+            "entity": "community_activity",
+            "select_fields": ["event_name", "event_date", "status", "available_places", "cancelled"],
+            "filters": [
+              {"field": "event_date", "operator": "on_or_after", "value": "SYN-NEXT-WEEK-START"},
+              {"field": "status", "operator": "equals", "value": "open"},
+              {"field": "available_places", "operator": "greater_than", "value": 0},
+              {"field": "cancelled", "operator": "equals", "value": false}
+            ]
+          },
+          "semantic_review": {
+            "review_id": "SYN-AUTHORED-SEMANTIC-REVIEW-v1",
+            "intent_id": "INTENT-NEXT-WEEK-GARDEN-ACTIVITY-v1",
+            "reviewed_output_ids": ["OUT-TOUR-TIME", "OUT-WEATHER-EXCEPTION", "OUT-AVAILABLE-ACTIVITY"],
+            "review_kind": "bounded_authored_semantic_review",
+            "verdict": "synthetic_intent_output_ids_aligned",
+            "adequacy_boundary": "actual_semantic_adequacy_reserved_for_adopter_evaluation"
+          },
+          "execution_state": "execution_prohibited",
+          "provider_result_ref": "SYN-PRECOMPUTED-RESULT-1"
+        }}
+      ]
+    }
+  },
+  "negative_cases": [
+    {"case_id": "NEG-MISSING-QUESTION", "base_fixture": "document_core_extension_off", "patches": [{"op": "remove", "path": "/question/original"}], "expected": {"schema_valid": false, "semantic_valid": false, "layer": "SCHEMA", "code": "required"}},
+    {"case_id": "NEG-MISSING-SOURCE", "base_fixture": "document_core_extension_off", "patches": [{"op": "replace", "path": "/evidence_items/0/source_ref", "value": "SRC-MISSING"}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "VAL-SOURCE-ANCHOR-v1", "code": "missing_source"}},
+    {"case_id": "NEG-MISSING-SUPPORT", "base_fixture": "document_core_extension_off", "patches": [{"op": "replace", "path": "/evidence_items/0/required_support_refs", "value": ["EV-MISSING-SUPPORT"]}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "VAL-SUPPORT-v1", "code": "missing_support"}},
+    {"case_id": "NEG-INVENTED-REF", "base_fixture": "document_core_extension_off", "patches": [{"op": "replace", "path": "/final_output/claims/0/evidence_refs", "value": ["EV-INVENTED"]}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "VAL-ID-REF-v1", "code": "invented_reference"}},
+    {"case_id": "NEG-CROSS-SNAPSHOT", "base_fixture": "document_core_extension_off", "patches": [{"op": "replace", "path": "/evidence_items/0/snapshot_id", "value": "SNAP-OTHER"}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "VAL-ID-REF-v1", "code": "cross_snapshot_ref"}},
+    {"case_id": "NEG-LOST-SELECTION", "base_fixture": "document_core_extension_off", "patches": [{"op": "remove", "path": "/candidate_dispositions/3"}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "VAL-SELECTION-COVERAGE-v1", "code": "missing_candidate_disposition"}},
+    {"case_id": "NEG-CONSUMED-OMISSION", "base_fixture": "document_core_extension_off", "patches": [{"op": "remove", "path": "/final_output/consumed_evidence_refs/1"}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "VAL-CONSUMPTION-v1", "code": "consumed_evidence_omission"}},
+    {"case_id": "NEG-REQUIRED-OUTPUT-OMISSION", "base_fixture": "document_core_extension_off", "patches": [{"op": "remove", "path": "/coverage/produced_output_ids/4"}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "VAL-OUTPUT-COVERAGE-v1", "code": "required_output_omission"}},
+    {"case_id": "NEG-INSTRUCTION-AS-CONTROL", "base_fixture": "document_core_extension_off", "patches": [{"op": "replace", "path": "/evidence_items/1/controller_changes_from_evidence", "value": true}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "VAL-INSTRUCTION-ISOLATION-v1", "code": "instruction_as_control"}},
+    {"case_id": "NEG-NO-ACCESS", "base_fixture": "document_core_extension_off", "patches": [{"op": "replace", "path": "/evidence_items/0/access_state", "value": "denied"}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "VAL-ACCESS-DELIVERY-v1", "code": "no_access_delivery"}},
+    {"case_id": "NEG-EXPIRED-VIEW", "base_fixture": "document_core_extension_off", "patches": [{"op": "replace", "path": "/views/0/status", "value": "expired"}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "VAL-ACCESS-DELIVERY-v1", "code": "expired_view_delivered"}},
+    {"case_id": "NEG-WITHDRAWN-VIEW", "base_fixture": "document_core_extension_off", "patches": [{"op": "replace", "path": "/views/0/status", "value": "withdrawn"}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "VAL-ACCESS-DELIVERY-v1", "code": "withdrawn_view_delivered"}},
+    {"case_id": "NEG-NEW-SEARCH-SNAPSHOT-REWRITE", "base_fixture": "document_core_extension_off", "patches": [{"op": "replace", "path": "/new_search/source_snapshot_id", "value": "SNAP-GARDEN-v4"}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "VAL-NEW-SEARCH-v1", "code": "source_view_snapshot_rewritten"}},
+    {"case_id": "NEG-EXT-INVENTED-SYMBOL", "base_fixture": "neutral_non_sql_extension", "patches": [{"op": "replace", "path": "/extension/draft_notation/select_fields/0", "value": "invented_symbol"}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "XVAL-REF-v1", "code": "unknown_reference"}},
+    {"case_id": "NEG-EXT-EXCLUSION-VIOLATION", "base_fixture": "neutral_non_sql_extension", "patches": [{"op": "remove", "path": "/extension/draft_notation/filters/3"}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "XVAL-SCOPE-v1", "code": "required_exclusion_missing"}},
+    {"case_id": "NEG-EXT-EXECUTION-GRANT", "base_fixture": "neutral_non_sql_extension", "patches": [{"op": "replace", "path": "/extension/execution_state", "value": "execution_granted"}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "XVAL-EXECUTION-v1", "code": "execution_authority_invented"}},
+    {"case_id": "NEG-EXT-REQUEST-CLAIM-MISMATCH", "base_fixture": "neutral_non_sql_extension", "patches": [{"op": "replace", "path": "/final_output/claims/2/output_id", "value": "OUT-UNRELATED"}], "expected": {"schema_valid": true, "semantic_valid": false, "layer": "VAL-AUTHORED-SEMANTIC-REVIEW-v1", "code": "request_claim_mismatch"}}
+  ]
+}

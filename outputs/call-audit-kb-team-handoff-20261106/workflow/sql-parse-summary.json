@@ -1,0 +1,129 @@
+{
+  "ast_type_counts": {
+    "Base_Command/diagnostic_normalized/teradata": {
+      "Select": 224,
+      "Union": 16
+    },
+    "Base_Command/raw/teradata": {
+      "Select": 2
+    },
+    "Data_Command/diagnostic_normalized/teradata": {
+      "Select": 213
+    },
+    "Data_Command/diagnostic_normalized/tsql": {
+      "Select": 255,
+      "Union": 1
+    },
+    "Data_Command/raw/teradata": {
+      "Select": 87
+    },
+    "Data_Command/raw/tsql": {
+      "Select": 93
+    }
+  },
+  "attempt_total": 1562,
+  "content_persistence": "no SQL bodies, literals, parser messages, report codes, or row values",
+  "data_dialect_pair_counts": {
+    "diagnostic_normalized/parsed_query/parse_error": 43,
+    "diagnostic_normalized/parsed_query/parsed_query": 213,
+    "raw/parse_error/parse_error": 163,
+    "raw/parsed_query/parse_error": 6,
+    "raw/parsed_query/parsed_query": 87
+  },
+  "dialect_hypotheses": {
+    "Base_Command": [
+      "teradata"
+    ],
+    "Data_Command": [
+      "tsql",
+      "teradata"
+    ]
+  },
+  "engagement_id": "call-audit-kb-handoff-research",
+  "error_class_counts": {
+    "Base_Command/diagnostic_normalized/teradata": {
+      "ParseError": 26,
+      "TokenError": 1
+    },
+    "Base_Command/raw/teradata": {
+      "ParseError": 264,
+      "TokenError": 1
+    },
+    "Data_Command/diagnostic_normalized/teradata": {
+      "ParseError": 43
+    },
+    "Data_Command/raw/teradata": {
+      "ParseError": 169
+    },
+    "Data_Command/raw/tsql": {
+      "ParseError": 163
+    }
+  },
+  "expected_attempt_total": 1562,
+  "ledger_sha256": "e13bbff0063826af561ff83d6dca5410eab1eae6484b59cc50c5420b536c7ac2",
+  "normalization_transition_counts": {
+    "Base_Command/teradata/excluded_short_source/excluded_short_source": 2,
+    "Base_Command/teradata/parse_error/parse_error": 27,
+    "Base_Command/teradata/parse_error/parsed_query": 238,
+    "Base_Command/teradata/parsed_query/parsed_query": 2,
+    "Data_Command/teradata/parse_error/parse_error": 43,
+    "Data_Command/teradata/parse_error/parsed_query": 126,
+    "Data_Command/teradata/parsed_query/parsed_query": 87,
+    "Data_Command/tsql/parse_error/parsed_query": 163,
+    "Data_Command/tsql/parsed_query/parsed_query": 93
+  },
+  "openpyxl_version": "3.1.5",
+  "parser": "sqlglot",
+  "parser_version": "30.29.0",
+  "probe_script_sha256": "0ebeeef19a7d014c90ae9ea9124df8ffa4b564391a34cded4ec3d095a6d6794a",
+  "python_version": "3.13.14",
+  "result_counts": {
+    "Base_Command/diagnostic_normalized/teradata": {
+      "excluded_short_source": 2,
+      "parse_error": 27,
+      "parsed_query": 240
+    },
+    "Base_Command/raw/teradata": {
+      "excluded_short_source": 2,
+      "parse_error": 265,
+      "parsed_query": 2
+    },
+    "Data_Command/diagnostic_normalized/teradata": {
+      "parse_error": 43,
+      "parsed_query": 213
+    },
+    "Data_Command/diagnostic_normalized/tsql": {
+      "parsed_query": 256
+    },
+    "Data_Command/raw/teradata": {
+      "parse_error": 169,
+      "parsed_query": 87
+    },
+    "Data_Command/raw/tsql": {
+      "parse_error": 163,
+      "parsed_query": 93
+    }
+  },
+  "scope": "static_research_only_no_sql_execution",
+  "semantic_claim": "none",
+  "short_source_cells": {
+    "Base_Command": [
+      "P261",
+      "P262"
+    ],
+    "Data_Command": []
+  },
+  "source_sha256": "49aec21be7e774ae27ca63a432beda336c61d0604402c6ed386f733372bff7ba",
+  "stable_task": "call-audit-kb-handoff-research/design-evidence-workflow",
+  "transform_contract": {
+    "diagnostic_normalized": "replace literal _x000D_; remove union control tags; replace other <@...> tokens with neutral identifier; not a complete OOXML decoder",
+    "raw": "unchanged workbook string"
+  },
+  "transform_version": "cais-diagnostic-normalization-v0.1",
+  "work_item_counts": {
+    "Base_Command": 269,
+    "Data_Command": 256
+  },
+  "work_item_total": 525,
+  "worksheet": "TS0009 輔助報表參數"
+}

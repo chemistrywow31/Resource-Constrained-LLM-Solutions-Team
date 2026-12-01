@@ -1,0 +1,88 @@
+{
+  "artifact_class": "delivery_metadata_not_internal_application_schema",
+  "baseline_semantics": "Counts reconcile this exact source-hash set only. A changed hash is a new snapshot requiring a new manifest and receipt.",
+  "corpus_accounting_baseline": {
+    "exact_duplicate_groups": 12,
+    "physical_members": 190,
+    "semantic_unique_count": null,
+    "unique_byte_contents": 178
+  },
+  "engagement_id": "call-audit-kb-handoff-research",
+  "manifest_version": "team-handoff-source-manifest-v0.1",
+  "sources": [
+    {
+      "bytes": 91064087,
+      "expected_accounting_baseline": {
+        "physical_members": 82,
+        "unique_byte_contents_within_source": 81
+      },
+      "expected_accounting_scope": "pinned_delivery_snapshot_only_not_permanent_gate",
+      "index_policy": "member_role_gated_staging",
+      "initial_actual_state": "NOT_RUN",
+      "portable_name": "知識庫-法遵.zip",
+      "role": "document_corpus_container",
+      "sha256": "cd4c646ae919a7523a45f36b20cbdaf83301ccca947d8bace352fbdfb8d617bc",
+      "source_id": "SRC-COMPLIANCE-CORPUS"
+    },
+    {
+      "bytes": 72478359,
+      "expected_accounting_baseline": {
+        "physical_members": 108,
+        "unique_byte_contents_within_source": 97
+      },
+      "expected_accounting_scope": "pinned_delivery_snapshot_only_not_permanent_gate",
+      "index_policy": "member_role_gated_staging",
+      "initial_actual_state": "NOT_RUN",
+      "portable_name": "知識庫-電腦稽核.zip",
+      "role": "document_corpus_container",
+      "sha256": "d65882580d7c7a91b2d7417b59ce28e52b3c44c591e33caf27f64d64ec3be06d",
+      "source_id": "SRC-IT-AUDIT-CORPUS"
+    },
+    {
+      "bytes": 508390,
+      "expected_accounting_baseline": {
+        "base_plus_data_program_units": 525,
+        "base_program_units": 269,
+        "criteria_command_present": 224,
+        "data_program_units": 256,
+        "reports": 269,
+        "worksheets": 1
+      },
+      "expected_accounting_scope": "pinned_delivery_snapshot_only_not_permanent_gate",
+      "index_policy": "report_metadata_candidate_program_text_restricted_criteria_parse_deferred",
+      "initial_actual_state": "NOT_RUN",
+      "portable_name": "TS0009-TS0009+輔助報表參數-BASE_20261008.xlsx",
+      "role": "cais_report_structure_source",
+      "sha256": "49aec21be7e774ae27ca63a432beda336c61d0604402c6ed386f733372bff7ba",
+      "source_id": "SRC-CAIS-WORKBOOK"
+    },
+    {
+      "bytes": 5239,
+      "expected_accounting_baseline": {
+        "physical_lines": 77
+      },
+      "expected_accounting_scope": "pinned_delivery_snapshot_only_not_permanent_gate",
+      "index_policy": "versioned_rule_reference_not_general_document_authority",
+      "initial_actual_state": "NOT_RUN",
+      "portable_name": "report_km.txt",
+      "role": "cais_rule_description_source",
+      "sha256": "1421945273a2fd78178bc1f2cc8714bb287b3411ab626941be8c8d20fcf17175",
+      "source_id": "SRC-CAIS-DESCRIPTION"
+    },
+    {
+      "bytes": 1195166,
+      "expected_accounting_baseline": {
+        "archive_members": 132,
+        "declared_member_hashes": 131
+      },
+      "expected_accounting_scope": "pinned_delivery_snapshot_only_not_permanent_gate",
+      "index_policy": "reference_only_exclude_from_knowledge_index",
+      "initial_actual_state": "NOT_RUN",
+      "portable_name": "CAIS交接包-2026-11-06.zip",
+      "role": "legacy_delivery_reference",
+      "sha256": "bb168da06ef3a002e2aef8f76f0b4678c1936726acfa129c965a1f9a99ceed40",
+      "source_id": "SRC-LEGACY-HANDOFF"
+    }
+  ],
+  "state": "FROZEN_DELIVERY_BASELINE_2026-11-06"
+}

@@ -1,0 +1,277 @@
+{
+  "dag_id": "general-knowledge-base-design-v1:GKB-TASK-DAG-v1.1",
+  "version": "GKB-TASK-DAG-v1.1",
+  "status": "FROZEN_PRODUCER_BASELINE_AWAITING_J3_TASK_FIT",
+  "scenario_contract_ref": "../architecture/scenario-contract.md#GKB-SCENARIO-v1",
+  "workflow_refs": [
+    "../workflow/ingestion-and-retrieval.md#GKB-WORKFLOW-v1",
+    "../workflow/data-model-and-trace.md#GKB-DATA-TRACE-v1",
+    "../workflow/extension-contract.md#GKB-STRUCTURED-EXT-WORKFLOW-v1"
+  ],
+  "capability_ref": "../capability-snapshot/task-routing.yaml#GKB-ROUTING-v1",
+  "schema_ref": "handoff.schema.json#GKB-HANDOFF-v1.1",
+  "validator_ref": "verify_examples.py#GKB-FIXTURE-VALIDATOR-v1.1",
+  "acceptance_criteria": ["GK03", "GK04", "GK05", "GK06", "GK07", "GK08", "GK09", "GK10-producer"],
+  "default_execution_contract": {
+    "timeout_ref": "UNBOUND:DI-08/DI-11",
+    "automatic_retry_limit": 0,
+    "retryable_failures": [],
+    "checkpoint_required_after_acceptance": true,
+    "idempotency_ref": "GKB-DATA-TRACE-v1#Idempotency-and-commit",
+    "provider_calls_executed_by_this_design": false,
+    "terminal_fallback": "manual_review_or_reject_as_declared"
+  },
+  "logical_record_types": [
+    "D-SOURCE", "D-SOURCE-VERSION", "D-OCCURRENCE", "D-REPRESENTATION", "D-ANCHOR", "D-FRAGMENT",
+    "D-SUPPORT-LINK", "D-CATALOG-CARD", "D-CATALOG-MEMBERSHIP", "D-PHYSICAL-INDEX-REF", "D-INDEX-MAP",
+    "D-PROPOSAL", "D-PUBLICATION", "D-WITHDRAWAL", "D-KB-SNAPSHOT", "D-REQUEST", "D-ROUTE-PLAN",
+    "D-CANDIDATE", "D-EVIDENCE", "D-EVIDENCE-PACKET", "D-INFERENCE", "D-CITATION", "D-EVIDENCE-VIEW",
+    "D-MAINTENANCE-ITEM", "D-RUN", "D-WORK-ITEM", "D-VALIDATION", "D-EVENT", "D-CHECKPOINT",
+    "D-X-SCHEMA-BINDING", "D-X-SCOPE", "D-X-DRAFT", "D-X-VALIDATION", "D-X-EVIDENCE"
+  ],
+  "semantic_tasks": [
+    {
+      "task_id": "SEM-IMPORT-BOUNDARY-v1",
+      "task_family": "GKB-IMPORT-BOUNDARY-PROPOSAL-v1",
+      "purpose": "Propose boundaries and required support for one ambiguity-bounded structural unit.",
+      "stages": ["WF-I03-IMPORT-PROPOSE-v1"],
+      "input_types": ["D-ANCHOR", "D-FRAGMENT", "D-SUPPORT-LINK"],
+      "output_type": "D-PROPOSAL",
+      "capability_state": "INELIGIBLE",
+      "configuration_record": "UNBOUND",
+      "context_budget": {"configured_ceiling": "UNBOUND", "measured_effective": "UNBOUND", "instructions": "UNBOUND", "schema": "UNBOUND", "evidence": "UNBOUND", "output_reserve": "UNBOUND", "safety_reserve": "UNBOUND"},
+      "actual_invocation_allowed": false,
+      "automatic_retry_limit": 0,
+      "fallback": "curator_review_or_block_publication"
+    },
+    {
+      "task_id": "SEM-IMPORT-MEMBERSHIP-v1",
+      "task_family": "GKB-IMPORT-MEMBERSHIP-PROPOSAL-v1",
+      "purpose": "Propose catalog-card and multi-membership assignments for one validated fragment.",
+      "stages": ["WF-I03-IMPORT-PROPOSE-v1"],
+      "input_types": ["D-FRAGMENT", "D-CATALOG-CARD", "D-CATALOG-MEMBERSHIP"],
+      "output_type": "D-PROPOSAL",
+      "capability_state": "INELIGIBLE",
+      "configuration_record": "UNBOUND",
+      "context_budget": {"configured_ceiling": "UNBOUND", "measured_effective": "UNBOUND", "instructions": "UNBOUND", "schema": "UNBOUND", "evidence": "UNBOUND", "output_reserve": "UNBOUND", "safety_reserve": "UNBOUND"},
+      "actual_invocation_allowed": false,
+      "automatic_retry_limit": 0,
+      "fallback": "manual_proposal_or_maintenance"
+    },
+    {
+      "task_id": "SEM-QUERY-CLARIFY-v1",
+      "task_family": "GKB-QUERY-CLARIFICATION-v1",
+      "purpose": "Propose clarification only for request-specific ambiguity while preserving the original question.",
+      "stages": ["WF-Q01-REQUEST-v1"],
+      "input_types": ["D-REQUEST"],
+      "output_type": "D-REQUEST",
+      "capability_state": "INELIGIBLE",
+      "configuration_record": "UNBOUND",
+      "context_budget": {"configured_ceiling": "UNBOUND", "measured_effective": "UNBOUND", "instructions": "UNBOUND", "schema": "UNBOUND", "evidence": "UNBOUND", "output_reserve": "UNBOUND", "safety_reserve": "UNBOUND"},
+      "actual_invocation_allowed": false,
+      "automatic_retry_limit": 0,
+      "fallback": "rule_or_user_interaction"
+    },
+    {
+      "task_id": "SEM-QUERY-ROUTE-v1",
+      "task_family": "GKB-QUERY-ROUTE-PROPOSAL-v1",
+      "purpose": "Propose one authorized bounded route or one policy-declared broadening frontier.",
+      "stages": ["WF-Q03-ROUTE-v1", "WF-Q05-BROADEN-v1"],
+      "input_types": ["D-REQUEST", "D-KB-SNAPSHOT", "D-CATALOG-CARD", "D-CATALOG-MEMBERSHIP", "D-INDEX-MAP"],
+      "output_type": "D-ROUTE-PLAN",
+      "capability_state": "INELIGIBLE",
+      "configuration_record": "UNBOUND",
+      "context_budget": {"configured_ceiling": "UNBOUND", "measured_effective": "UNBOUND", "instructions": "UNBOUND", "schema": "UNBOUND", "evidence": "UNBOUND", "output_reserve": "UNBOUND", "safety_reserve": "UNBOUND"},
+      "actual_invocation_allowed": false,
+      "automatic_retry_limit": 0,
+      "fallback": "explicit_policy_manual_selection_or_reject"
+    },
+    {
+      "task_id": "SEM-QUERY-ASSESS-v1",
+      "task_family": "GKB-QUERY-EVIDENCE-ASSESSMENT-v1",
+      "purpose": "Classify support, contradiction, insufficiency, or non-applicability for one bounded evidence packet.",
+      "stages": ["WF-Q07-ASSESS-v1"],
+      "input_types": ["D-REQUEST", "D-EVIDENCE-PACKET", "D-EVIDENCE"],
+      "output_type": "D-INFERENCE",
+      "capability_state": "INELIGIBLE",
+      "configuration_record": "UNBOUND",
+      "context_budget": {"configured_ceiling": "UNBOUND", "measured_effective": "UNBOUND", "instructions": "UNBOUND", "schema": "UNBOUND", "evidence": "UNBOUND", "output_reserve": "UNBOUND", "safety_reserve": "UNBOUND"},
+      "actual_invocation_allowed": false,
+      "automatic_retry_limit": 0,
+      "fallback": "closed_validator_human_gate_or_insufficient_evidence"
+    },
+    {
+      "task_id": "SEM-QUERY-ANSWER-v1",
+      "task_family": "GKB-QUERY-ANSWER-DRAFT-v1",
+      "purpose": "Draft evidence-linked claims from the preserved question and one accepted hydrated packet.",
+      "stages": ["WF-Q08-DRAFT-VALIDATE-v1"],
+      "input_types": ["D-REQUEST", "D-EVIDENCE-PACKET", "D-EVIDENCE", "D-INFERENCE"],
+      "output_type": "D-INFERENCE",
+      "capability_state": "INELIGIBLE",
+      "configuration_record": "UNBOUND",
+      "context_budget": {"configured_ceiling": "UNBOUND", "measured_effective": "UNBOUND", "instructions": "UNBOUND", "schema": "UNBOUND", "evidence": "UNBOUND", "output_reserve": "UNBOUND", "safety_reserve": "UNBOUND"},
+      "actual_invocation_allowed": false,
+      "automatic_retry_limit": 0,
+      "fallback": "human_draft_or_safe_rejection"
+    },
+    {
+      "task_id": "SEM-EXT-DRAFT-v1",
+      "task_family": "GKB-EXT-QUERY-DRAFT-v1",
+      "purpose": "Draft a non-executed structured request using only a pinned binding and authorized scope.",
+      "stages": ["WF-X03-DRAFT-v1"],
+      "input_types": ["D-REQUEST", "D-X-SCHEMA-BINDING", "D-X-SCOPE", "D-EVIDENCE"],
+      "output_type": "D-X-DRAFT",
+      "capability_state": "INELIGIBLE",
+      "configuration_record": "UNBOUND",
+      "context_budget": {"configured_ceiling": "UNBOUND", "measured_effective": "UNBOUND", "instructions": "UNBOUND", "schema": "UNBOUND", "evidence": "UNBOUND", "output_reserve": "UNBOUND", "safety_reserve": "UNBOUND"},
+      "actual_invocation_allowed": false,
+      "automatic_retry_limit": 0,
+      "fallback": "extension_off_manual_draft_or_reject"
+    }
+  ],
+  "nodes": [
+    {
+      "task_id": "WF-I01-SOURCE-ADMIT-v1", "version": "v1", "purpose": "Admit or reject one approved source occurrence and immutable representation.",
+      "dependencies": [], "optional_dependencies": [], "execution_kind": "deterministic", "task_family": "GKB-IMPORT-STRUCTURE-v1", "semantic_task_refs": [],
+      "input_types": ["D-RUN", "D-WORK-ITEM"], "output_types": ["D-SOURCE", "D-SOURCE-VERSION", "D-OCCURRENCE", "D-REPRESENTATION"],
+      "validators": ["VAL-ID-REF-v1"], "terminal_statuses": ["accepted", "duplicate_occurrence", "classification_required", "rejected", "unsupported_format"], "fallback": "reject_or_manual_processing", "critical_path": true
+    },
+    {
+      "task_id": "WF-I02-STRUCTURE-EXTRACT-v1", "version": "v1", "purpose": "Extract resolvable structure, anchors, fragments, and support links from one representation.",
+      "dependencies": ["WF-I01-SOURCE-ADMIT-v1"], "optional_dependencies": [], "execution_kind": "deterministic", "task_family": "GKB-IMPORT-STRUCTURE-v1", "semantic_task_refs": [],
+      "input_types": ["D-REPRESENTATION"], "output_types": ["D-ANCHOR", "D-FRAGMENT", "D-SUPPORT-LINK"],
+      "validators": ["VAL-SOURCE-ANCHOR-v1", "VAL-SUPPORT-v1"], "terminal_statuses": ["extracted", "partial_requires_review", "anchor_invalid", "unsupported"], "fallback": "manual_parser_review_or_reject", "critical_path": true
+    },
+    {
+      "task_id": "WF-I03-IMPORT-PROPOSE-v1", "version": "v1", "purpose": "Gate optional atomic import proposals for only the ambiguity-bounded units supplied.",
+      "dependencies": ["WF-I02-STRUCTURE-EXTRACT-v1"], "optional_dependencies": [], "execution_kind": "controller_with_optional_semantic", "task_family": "GKB-IMPORT-BOUNDARY-PROPOSAL-v1", "semantic_task_refs": ["SEM-IMPORT-BOUNDARY-v1", "SEM-IMPORT-MEMBERSHIP-v1"],
+      "input_types": ["D-ANCHOR", "D-FRAGMENT", "D-SUPPORT-LINK"], "output_types": ["D-PROPOSAL"],
+      "validators": ["VAL-ID-REF-v1", "VAL-SUPPORT-v1"], "terminal_statuses": ["not_needed", "proposed", "ineligible_route", "invalid_proposal", "manual_review"], "fallback": "curator_review_or_block_publication", "critical_path": false
+    },
+    {
+      "task_id": "WF-I04-CURATE-v1", "version": "v1", "purpose": "Apply the versioned curation gate to candidate cards, memberships, and support decisions.",
+      "dependencies": ["WF-I02-STRUCTURE-EXTRACT-v1", "WF-I03-IMPORT-PROPOSE-v1"], "optional_dependencies": [], "execution_kind": "human_gate", "task_family": "GKB-IMPORT-MEMBERSHIP-PROPOSAL-v1", "semantic_task_refs": [],
+      "input_types": ["D-FRAGMENT", "D-SUPPORT-LINK", "D-PROPOSAL"], "output_types": ["D-CATALOG-CARD", "D-CATALOG-MEMBERSHIP", "D-SUPPORT-LINK"],
+      "validators": ["VAL-PUBLISH-v1", "VAL-ID-REF-v1"], "terminal_statuses": ["auto_approved_by_policy", "approved_by_curator", "needs_interview", "held", "rejected"], "fallback": "hold_or_reject", "critical_path": true
+    },
+    {
+      "task_id": "WF-I05-PUBLISH-v1", "version": "v1", "purpose": "Atomically publish one validated immutable knowledge-base snapshot.",
+      "dependencies": ["WF-I04-CURATE-v1"], "optional_dependencies": [], "execution_kind": "deterministic", "task_family": "GKB-IMPORT-STRUCTURE-v1", "semantic_task_refs": [],
+      "input_types": ["D-SOURCE-VERSION", "D-FRAGMENT", "D-CATALOG-MEMBERSHIP"], "output_types": ["D-PUBLICATION", "D-KB-SNAPSHOT", "D-INDEX-MAP", "D-PHYSICAL-INDEX-REF"],
+      "validators": ["VAL-PUBLISH-v1", "VAL-IDEMPOTENCY-v1"], "terminal_statuses": ["published", "publication_blocked", "superseded"], "fallback": "publication_blocked", "critical_path": true
+    },
+    {
+      "task_id": "WF-M01-MAINTAIN-v1", "version": "v1", "purpose": "Record and gate one withdrawal, replacement, gap, or reindex maintenance item.",
+      "dependencies": ["WF-I05-PUBLISH-v1"], "optional_dependencies": [], "execution_kind": "deterministic", "task_family": "GKB-IMPORT-STRUCTURE-v1", "semantic_task_refs": [],
+      "input_types": ["D-PUBLICATION", "D-KB-SNAPSHOT"], "output_types": ["D-MAINTENANCE-ITEM", "D-WITHDRAWAL", "D-PUBLICATION", "D-INDEX-MAP"],
+      "validators": ["VAL-WITHDRAW-v1", "VAL-IDEMPOTENCY-v1"], "terminal_statuses": ["queued", "withdrawn", "replacement_published", "reindexed", "manual_review", "failed_terminal"], "fallback": "manual_review_or_failed_terminal", "critical_path": false
+    },
+    {
+      "task_id": "WF-Q01-REQUEST-v1", "version": "v1", "purpose": "Preserve one original question and resolve only request-specific clarification state.",
+      "dependencies": ["WF-I05-PUBLISH-v1"], "optional_dependencies": [], "execution_kind": "controller_with_optional_semantic", "task_family": "GKB-QUERY-CLARIFICATION-v1", "semantic_task_refs": ["SEM-QUERY-CLARIFY-v1"],
+      "input_types": ["D-RUN"], "output_types": ["D-REQUEST"],
+      "validators": ["VAL-QUESTION-PRESERVATION-v1", "VAL-ID-REF-v1"], "terminal_statuses": ["ready", "not_needed", "needs_user_input", "invalid_request"], "fallback": "user_interaction_or_reject", "critical_path": true
+    },
+    {
+      "task_id": "WF-Q02-AUTH-SNAPSHOT-v1", "version": "v1", "purpose": "Fix one authorized policy and immutable snapshot for the request.",
+      "dependencies": ["WF-Q01-REQUEST-v1"], "optional_dependencies": [], "execution_kind": "deterministic", "task_family": "GKB-IMPORT-STRUCTURE-v1", "semantic_task_refs": [],
+      "input_types": ["D-REQUEST", "D-KB-SNAPSHOT"], "output_types": ["D-KB-SNAPSHOT", "D-VALIDATION"],
+      "validators": ["VAL-ACCESS-SNAPSHOT-v1", "VAL-WITHDRAW-v1"], "terminal_statuses": ["authorized", "access_denied", "snapshot_unavailable", "policy_unbound"], "fallback": "deny_or_reject", "critical_path": true
+    },
+    {
+      "task_id": "WF-Q03-ROUTE-v1", "version": "v1", "purpose": "Validate one bounded logical-to-physical route plan for the authorized snapshot.",
+      "dependencies": ["WF-Q02-AUTH-SNAPSHOT-v1"], "optional_dependencies": [], "execution_kind": "controller_with_optional_semantic", "task_family": "GKB-QUERY-ROUTE-PROPOSAL-v1", "semantic_task_refs": ["SEM-QUERY-ROUTE-v1"],
+      "input_types": ["D-REQUEST", "D-KB-SNAPSHOT", "D-CATALOG-CARD", "D-CATALOG-MEMBERSHIP", "D-INDEX-MAP"], "output_types": ["D-ROUTE-PLAN"],
+      "validators": ["VAL-ID-REF-v1", "VAL-BOUND-v1", "VAL-ACCESS-SNAPSHOT-v1"], "terminal_statuses": ["routed", "route_skipped", "uncertain", "ineligible_route", "invalid_route"], "fallback": "manual_route_or_reject", "critical_path": true
+    },
+    {
+      "task_id": "WF-Q04-RETRIEVE-v1", "version": "v1", "purpose": "Retrieve, authorize, route-locally deduplicate, and union one bounded candidate set.",
+      "dependencies": ["WF-Q03-ROUTE-v1"], "optional_dependencies": [], "execution_kind": "deterministic", "task_family": "GKB-IMPORT-STRUCTURE-v1", "semantic_task_refs": [],
+      "input_types": ["D-ROUTE-PLAN", "D-KB-SNAPSHOT", "D-INDEX-MAP"], "output_types": ["D-CANDIDATE"],
+      "validators": ["VAL-BOUND-v1", "VAL-ACCESS-SNAPSHOT-v1", "VAL-SELECTION-COVERAGE-v1"], "terminal_statuses": ["candidates_ready", "partial_coverage", "no_result", "access_denied", "bound_exhausted"], "fallback": "insufficient_evidence_or_reject", "critical_path": true
+    },
+    {
+      "task_id": "WF-Q05-BROADEN-v1", "version": "v1", "purpose": "Apply at most one policy-declared broadening frontier and record its coverage delta.",
+      "dependencies": ["WF-Q04-RETRIEVE-v1"], "optional_dependencies": [], "execution_kind": "controller_with_optional_semantic", "task_family": "GKB-QUERY-ROUTE-PROPOSAL-v1", "semantic_task_refs": ["SEM-QUERY-ROUTE-v1"],
+      "input_types": ["D-ROUTE-PLAN", "D-CANDIDATE"], "output_types": ["D-ROUTE-PLAN", "D-CANDIDATE"],
+      "validators": ["VAL-BOUND-v1", "VAL-SELECTION-COVERAGE-v1"], "terminal_statuses": ["not_needed", "broadened", "skipped_by_policy", "bound_exhausted", "manual_review"], "fallback": "insufficient_evidence_or_manual_review", "critical_path": false
+    },
+    {
+      "task_id": "WF-Q06-HYDRATE-v1", "version": "v1", "purpose": "Hydrate only selected candidates into one same-snapshot evidence packet with required support.",
+      "dependencies": ["WF-Q04-RETRIEVE-v1", "WF-Q05-BROADEN-v1"], "optional_dependencies": [], "execution_kind": "deterministic", "task_family": "GKB-IMPORT-STRUCTURE-v1", "semantic_task_refs": [],
+      "input_types": ["D-CANDIDATE", "D-KB-SNAPSHOT", "D-REQUEST"], "output_types": ["D-EVIDENCE", "D-EVIDENCE-PACKET"],
+      "validators": ["VAL-ID-REF-v1", "VAL-SOURCE-ANCHOR-v1", "VAL-SUPPORT-v1", "VAL-PACKET-v1", "VAL-BOUND-v1"], "terminal_statuses": ["packet_valid", "missing_source", "missing_support", "cross_snapshot_ref", "access_denied", "oversize_repartition_required"], "fallback": "repartition_insufficient_evidence_or_reject", "critical_path": true
+    },
+    {
+      "task_id": "WF-X01-BIND-v1", "version": "v1", "purpose": "Validate and pin one approved structured binding without contacting a live service.",
+      "dependencies": ["WF-Q01-REQUEST-v1"], "optional_dependencies": [], "execution_kind": "deterministic_optional_extension", "task_family": "GKB-EXT-QUERY-DRAFT-v1", "semantic_task_refs": [],
+      "input_types": ["D-WORK-ITEM"], "output_types": ["D-X-SCHEMA-BINDING"],
+      "validators": ["XVAL-BIND-v1"], "terminal_statuses": ["bound", "schema_unbound", "policy_unbound", "invalid_binding"], "fallback": "extension_off", "critical_path": false
+    },
+    {
+      "task_id": "WF-X02-SCOPE-v1", "version": "v1", "purpose": "Derive the one authorized structured scope, exclusions, and bounds for the request.",
+      "dependencies": ["WF-X01-BIND-v1", "WF-Q02-AUTH-SNAPSHOT-v1"], "optional_dependencies": [], "execution_kind": "deterministic_optional_extension", "task_family": "GKB-EXT-QUERY-DRAFT-v1", "semantic_task_refs": [],
+      "input_types": ["D-REQUEST", "D-X-SCHEMA-BINDING", "D-KB-SNAPSHOT"], "output_types": ["D-X-SCOPE"],
+      "validators": ["XVAL-SCOPE-v1", "XVAL-BOUND-v1"], "terminal_statuses": ["scope_ready", "access_denied", "out_of_scope", "bound_missing"], "fallback": "extension_off_or_reject", "critical_path": false
+    },
+    {
+      "task_id": "WF-X03-DRAFT-v1", "version": "v1", "purpose": "Produce one non-executed structured draft within the pinned binding and scope.",
+      "dependencies": ["WF-X02-SCOPE-v1", "WF-Q06-HYDRATE-v1"], "optional_dependencies": [], "execution_kind": "controller_with_optional_semantic", "task_family": "GKB-EXT-QUERY-DRAFT-v1", "semantic_task_refs": ["SEM-EXT-DRAFT-v1"],
+      "input_types": ["D-REQUEST", "D-X-SCHEMA-BINDING", "D-X-SCOPE", "D-EVIDENCE-PACKET"], "output_types": ["D-X-DRAFT"],
+      "validators": ["XVAL-REF-v1", "XVAL-SCOPE-v1", "VAL-INSTRUCTION-ISOLATION-v1"], "terminal_statuses": ["draft_ready", "not_needed", "ineligible_route", "invalid_output"], "fallback": "extension_off_manual_draft_or_reject", "critical_path": false
+    },
+    {
+      "task_id": "WF-X04-VALIDATE-v1", "version": "v1", "purpose": "Validate syntax, references, type, scope, exclusion, operation class, and bounds for one draft.",
+      "dependencies": ["WF-X03-DRAFT-v1"], "optional_dependencies": [], "execution_kind": "deterministic_optional_extension", "task_family": "GKB-EXT-QUERY-DRAFT-v1", "semantic_task_refs": [],
+      "input_types": ["D-X-DRAFT", "D-X-SCHEMA-BINDING", "D-X-SCOPE"], "output_types": ["D-X-VALIDATION"],
+      "validators": ["XVAL-REF-v1", "XVAL-SCOPE-v1", "XVAL-BOUND-v1", "XVAL-EXECUTION-v1", "VAL-INSTRUCTION-ISOLATION-v1"], "terminal_statuses": ["validated_draft", "unknown_reference", "scope_violation", "forbidden_operation", "bound_exhausted"], "fallback": "reject_draft", "critical_path": false
+    },
+    {
+      "task_id": "WF-X05-HYDRATE-v1", "version": "v1", "purpose": "Admit one approved precomputed/result reference as typed structured evidence without executing the draft.",
+      "dependencies": ["WF-X04-VALIDATE-v1"], "optional_dependencies": [], "execution_kind": "deterministic_optional_extension", "task_family": "GKB-EXT-QUERY-DRAFT-v1", "semantic_task_refs": [],
+      "input_types": ["D-X-VALIDATION", "D-X-SCHEMA-BINDING", "D-X-SCOPE"], "output_types": ["D-X-EVIDENCE"],
+      "validators": ["XVAL-LINEAGE-v1", "XVAL-EXECUTION-v1", "VAL-ACCESS-DELIVERY-v1"], "terminal_statuses": ["evidence_ready", "execution_prohibited", "result_untrusted", "missing_lineage", "access_denied"], "fallback": "extension_off_or_reject_result", "critical_path": false
+    },
+    {
+      "task_id": "WF-X06-MERGE-v1", "version": "v1", "purpose": "Merge admitted structured evidence with one core packet while preserving modality and contradiction labels.",
+      "dependencies": ["WF-X05-HYDRATE-v1", "WF-Q06-HYDRATE-v1"], "optional_dependencies": [], "execution_kind": "deterministic_optional_extension", "task_family": "GKB-EXT-QUERY-DRAFT-v1", "semantic_task_refs": [],
+      "input_types": ["D-EVIDENCE-PACKET", "D-X-EVIDENCE"], "output_types": ["D-EVIDENCE-PACKET"],
+      "validators": ["XVAL-MERGE-v1", "VAL-PACKET-v1", "VAL-BOUND-v1"], "terminal_statuses": ["packet_valid", "partial", "contradicted", "oversize_repartition_required"], "fallback": "core_packet_only_or_reject", "critical_path": false
+    },
+    {
+      "task_id": "WF-Q07-ASSESS-v1", "version": "v1", "purpose": "Validate one typed evidence sufficiency and contradiction assessment.",
+      "dependencies": ["WF-Q06-HYDRATE-v1"], "optional_dependencies": ["WF-X06-MERGE-v1"], "execution_kind": "controller_with_optional_semantic", "task_family": "GKB-QUERY-EVIDENCE-ASSESSMENT-v1", "semantic_task_refs": ["SEM-QUERY-ASSESS-v1"],
+      "input_types": ["D-REQUEST", "D-EVIDENCE-PACKET", "D-EVIDENCE", "D-X-EVIDENCE"], "output_types": ["D-INFERENCE"],
+      "validators": ["VAL-PACKET-v1", "VAL-INPUT-CONSUMPTION-v1", "VAL-CONSUMPTION-v1"], "terminal_statuses": ["supported", "contradicted", "insufficient_evidence", "not_applicable", "invalid_output", "manual_review"], "fallback": "human_gate_insufficient_evidence_or_reject", "critical_path": true
+    },
+    {
+      "task_id": "WF-Q08-DRAFT-VALIDATE-v1", "version": "v1", "purpose": "Validate one cited final draft against preserved questions, assessment, evidence, support, and output coverage.",
+      "dependencies": ["WF-Q07-ASSESS-v1"], "optional_dependencies": [], "execution_kind": "controller_with_optional_semantic", "task_family": "GKB-QUERY-ANSWER-DRAFT-v1", "semantic_task_refs": ["SEM-QUERY-ANSWER-v1"],
+      "input_types": ["D-REQUEST", "D-EVIDENCE-PACKET", "D-EVIDENCE", "D-INFERENCE"], "output_types": ["D-INFERENCE", "D-CITATION"],
+      "validators": ["VAL-CONSUMPTION-v1", "VAL-INPUT-CONSUMPTION-v1", "VAL-OUTPUT-COVERAGE-v1", "VAL-INSTRUCTION-ISOLATION-v1", "VAL-AUTHORED-SEMANTIC-REVIEW-v1"], "terminal_statuses": ["answer_ready", "insufficient_evidence", "contradicted", "invalid_output", "manual_review"], "fallback": "human_draft_insufficient_evidence_or_reject", "critical_path": true
+    },
+    {
+      "task_id": "WF-V01-EVIDENCE-VIEW-v1", "version": "v1", "purpose": "Resolve one fixed citation view after current access, withdrawal, expiry, anchor, and masking checks.",
+      "dependencies": ["WF-Q08-DRAFT-VALIDATE-v1"], "optional_dependencies": [], "execution_kind": "deterministic", "task_family": "GKB-IMPORT-STRUCTURE-v1", "semantic_task_refs": [],
+      "input_types": ["D-CITATION", "D-KB-SNAPSHOT"], "output_types": ["D-EVIDENCE-VIEW"],
+      "validators": ["VAL-SOURCE-ANCHOR-v1", "VAL-WITHDRAW-v1", "VAL-ACCESS-DELIVERY-v1"], "terminal_statuses": ["view_ready", "access_denied", "expired", "withdrawn", "unresolvable_anchor"], "fallback": "safe_deny", "critical_path": true
+    },
+    {
+      "task_id": "WF-V02-NEW-SEARCH-v1", "version": "v1", "purpose": "Create one distinct query run for an explicit refresh without mutating the original view or run.",
+      "dependencies": ["WF-V01-EVIDENCE-VIEW-v1"], "optional_dependencies": [], "execution_kind": "deterministic", "task_family": "GKB-IMPORT-STRUCTURE-v1", "semantic_task_refs": [],
+      "input_types": ["D-EVIDENCE-VIEW", "D-RUN"], "output_types": ["D-RUN"],
+      "validators": ["VAL-NEW-SEARCH-v1", "VAL-IDEMPOTENCY-v1"], "terminal_statuses": ["new_run_created", "invalid_request"], "fallback": "reject_refresh_request", "critical_path": false,
+      "continuation": "A successful new run separately enters WF-Q01-REQUEST-v1; no same-DAG back edge."
+    }
+  ],
+  "completion": {
+    "document_core_extension_off": {
+      "required_nodes": ["WF-I01-SOURCE-ADMIT-v1", "WF-I02-STRUCTURE-EXTRACT-v1", "WF-I03-IMPORT-PROPOSE-v1", "WF-I04-CURATE-v1", "WF-I05-PUBLISH-v1", "WF-Q01-REQUEST-v1", "WF-Q02-AUTH-SNAPSHOT-v1", "WF-Q03-ROUTE-v1", "WF-Q04-RETRIEVE-v1", "WF-Q05-BROADEN-v1", "WF-Q06-HYDRATE-v1", "WF-Q07-ASSESS-v1", "WF-Q08-DRAFT-VALIDATE-v1", "WF-V01-EVIDENCE-VIEW-v1"],
+      "extension_nodes_required": false
+    },
+    "structured_extension_on": {
+      "additional_required_nodes": ["WF-X01-BIND-v1", "WF-X02-SCOPE-v1", "WF-X03-DRAFT-v1", "WF-X04-VALIDATE-v1", "WF-X05-HYDRATE-v1", "WF-X06-MERGE-v1"]
+    },
+    "terminal_outcomes": ["success", "rejected", "insufficient_evidence", "contradicted", "needs_review", "access_denied", "extension_off"]
+  }
+}
